@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .brand .suffix{font:600 11px/1 var(--sans);font-style:normal;letter-spacing:.12em;color:var(--text-3);border-left:1px solid var(--line-2);padding-left:10px;margin-left:2px}
 .seal{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 15px var(--serif);font-style:normal}
 nav{display:flex;gap:4px;background:rgba(20,33,58,.06);padding:4px;border-radius:999px}
-nav button{padding:7px 16px;border-radius:999px;font-weight:500;color:var(--text-2);transition:background .16s var(--ease),color .16s}
+nav button{white-space:nowrap;padding:7px 14px;border-radius:999px;font-weight:500;color:var(--text-2);transition:background .16s var(--ease),color .16s}
 nav button:hover{color:var(--ink)}
 nav button[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(20,33,58,.12)}
 .rail-r{margin-left:auto;display:flex;align-items:center;gap:12px}
@@ -358,6 +358,34 @@ button.tr:focus-visible{outline:2px solid var(--stamp);outline-offset:-2px}
 .cform select,.cform input{font:inherit;font-size:14px;color:var(--text);background:var(--paper);border:0;border-radius:9px;padding:9px 11px;box-shadow:inset 0 0 0 1px var(--line-2);width:100%}
 .cform select:focus-visible,.cform input:focus-visible{outline:2px solid var(--stamp);outline-offset:1px}
 .pempty{text-align:center;padding:34px 16px;color:var(--text-2)}.pempty b{display:block;font:500 20px var(--serif);color:var(--ink);margin-bottom:4px}
+.cb{display:inline-block;font:600 9.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:4px;background:#fff3cf;color:#7a5a12;box-shadow:inset 0 0 0 1px var(--brass);vertical-align:middle;margin-left:6px;white-space:nowrap}
+nav .cb{margin-left:4px;font-size:8.5px;padding:2px 5px}
+.btn .cb{background:rgba(255,255,255,.22);color:#fff;box-shadow:none}
+.hwrow{position:relative;display:flex;justify-content:flex-end;margin:0 0 12px}
+.hwb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 12px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;font-size:13.5px;box-shadow:0 6px 16px -8px rgba(20,33,58,.6);transition:transform .12s var(--ease),background .16s}
+.hwb:hover{background:var(--ink-2)}.hwb:active{transform:scale(.97)}
+.hwb:focus-visible,.hwx:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.hwb i{color:#ffb4a3}
+.hwp{position:absolute;top:calc(100% + 12px);right:0;z-index:40;width:min(540px,calc(100vw - 32px));background:var(--card);border-radius:20px;box-shadow:0 0 0 1px rgba(20,33,58,.09),0 28px 64px -18px rgba(20,33,58,.4);animation:pop .18s var(--ease) both;transform-origin:calc(100% - 40px) 0}
+.hwp[hidden]{display:none}
+.hwp::before{content:"";position:absolute;top:-7px;right:36px;width:14px;height:14px;background:var(--card);transform:rotate(45deg);box-shadow:-1px -1px 0 rgba(20,33,58,.09)}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.hwi{position:relative;max-height:min(72vh,680px);overflow:auto;padding:22px 24px 20px;border-radius:20px;background:var(--card)}
+.hwi h3{font:500 24px/1.15 var(--serif);letter-spacing:-.02em;color:var(--ink);padding-right:34px;text-wrap:balance}
+.hwi .lead{font-size:14px;color:var(--text-2);margin:8px 0 14px;line-height:1.5}
+.hwx{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--text-2);background:rgba(20,33,58,.06)}
+.hwx:hover{background:rgba(20,33,58,.12);color:var(--ink)}
+.hwl{list-style:none;padding:0;margin:0;display:grid}
+.hwl li{padding:11px 0;border-top:1px solid var(--line)}
+.hwl li:first-child{border-top:0}
+.hwl b{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14.5px;color:var(--ink);margin-bottom:3px}
+.hwl p{font-size:13.5px;color:var(--text-2);line-height:1.55}
+.bd{font:600 9.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:4px}
+.bd.built{background:var(--ok-soft);color:#1f5c43}
+.bd.concept{background:#fff3cf;color:#7a5a12;box-shadow:inset 0 0 0 1px var(--brass)}
+.bd.ai{background:var(--ink);color:var(--paper)}
+.hwn{margin-top:12px;background:var(--paper);border-radius:12px;padding:11px 13px;font-size:12.5px;color:var(--text-2);line-height:1.5}
+.hwn b{color:var(--ink)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .rise{animation:rise .5s var(--ease) both}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}*{transition:none!important}}
@@ -405,7 +433,7 @@ button.tr:focus-visible{outline:2px solid var(--stamp);outline-offset:-2px}
   <header class="rail">
     <div class="brand"><span class="seal">C</span>Cadence<span class="suffix">CRM</span></div>
     <nav aria-label="Primary">
-      <button data-view="today" aria-current="page">Today</button><button data-view="customers">Customers</button><button data-view="calls">Calls</button><button data-view="renewals">Renewals</button><button data-view="pipeline">Pipeline</button>
+      <button data-view="today" aria-current="page">Today</button><button data-view="customers">Customers</button><button data-view="calls">Calls <span class="cb">Concept</span></button><button data-view="renewals">Renewals</button><button data-view="pipeline">Pipeline</button>
     </nav>
     <div class="rail-r">
       <label class="search"><i class="ti ti-search" aria-hidden="true"></i><input placeholder="Search customers" aria-label="Search customers"></label>
@@ -514,7 +542,7 @@ button.tr:focus-visible{outline:2px solid var(--stamp);outline-offset:-2px}
   </div>
 
   <div id="v-calls" data-view="calls" hidden>
-    <div class="vh"><div><h2>Calls</h2><p>Upload a recording or connect your phone system. The engine listens, fills in the customer, and starts the follow-up.</p></div>
+    <div class="vh"><div><h2>Calls <span class="cb" style="font-size:10px;vertical-align:middle">Concept</span></h2><p>Upload a recording or connect your phone system. The engine listens, fills in the customer, and starts the follow-up.</p></div>
       <div class="kpis num"><div><b>3</b>calls this week</div><div><b>1</b>new customer found</div><div><b>0</b>notes typed</div></div></div>
     <div class="callgrid">
       <div class="side">
@@ -645,14 +673,14 @@ button.tr:focus-visible{outline:2px solid var(--stamp);outline-offset:-2px}
   var CAD={'Quote · active':[4,'second touch, 4 days into the quote'],'Quote · shopping':[7,'second shopping touch, 7 days in'],'Quote · needs info':[5,'second missing-info reminder, 5 days in'],'Quote · price concern':[11,'final price touch, 11 days in'],'Quote · waiting on money':[7,'follow-up 7 days in, or the date the customer picks'],'Customer':[30,'referral ask, 30 days after the policy starts'],'Lost · requote later':[90,'first reactivation touch, 90 days after the quote'],'Lost · renewal known':[3,'reshop draft, 30 days before the renewal']};
   function sug(st){var c=CAD[st]||[7,'default'],d=new Date();d.setDate(d.getDate()+c[0]);var v=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);return {v:v,t:'Suggested from the cadence: '+c[1]+'. Change it if this customer asked for a different day.'};}
   var ST=[['Quote · active','q'],['Quote · shopping','q'],['Quote · needs info','w'],['Quote · price concern','w'],['Quote · waiting on money','w'],['Customer','c'],['Lost · requote later','l'],['Lost · renewal known','l']];
-  function upd(c){return '<div class="upd"><div class="mini">Update this customer</div><button class="btn btn-ink" id="qu" aria-expanded="false" aria-controls="qf"><i class="ti ti-pencil" aria-hidden="true"></i>Quick update</button><form id="qf" hidden><label>Status<select id="qs">'+ST.map(function(s){return '<option'+(s[0]===c.st?' selected':'')+'>'+s[0]+'</option>'}).join('')+'</select></label><label>Next follow-up<input type="date" id="qd" value="'+sug(c.st).v+'"><span id="qh" style="font-weight:400;color:var(--text-3);font-size:12px;line-height:1.4">'+sug(c.st).t+'</span></label><div class="vrow"><button type="button" class="vbtn" id="vr" aria-pressed="false"><i class="ti ti-microphone" aria-hidden="true"></i><span>Record a voice note</span></button><span class="wave" id="vw" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><label>What happened<textarea id="qn" placeholder="Type it, or tap Record and just talk. Example: Called, left a voicemail. Wants to compare after the holidays."></textarea></label><div class="heard" id="vh" hidden></div><button class="btn btn-stamp" type="submit"><i class="ti ti-check" aria-hidden="true"></i>Save update</button></form><p class="okmsg" id="cmsg" role="status"></p><p class="hint">After a quote or a sale, the engine drafts the next touch from your update and the cadence. Have a policy PDF instead? Upload it and approve what it would change.</p></div>';}
+  function upd(c){return '<div class="upd"><div class="mini">Update this customer</div><button class="btn btn-ink" id="qu" aria-expanded="false" aria-controls="qf"><i class="ti ti-pencil" aria-hidden="true"></i>Quick update</button><form id="qf" hidden><label>Status<select id="qs">'+ST.map(function(s){return '<option'+(s[0]===c.st?' selected':'')+'>'+s[0]+'</option>'}).join('')+'</select></label><label>Next follow-up<input type="date" id="qd" value="'+sug(c.st).v+'"><span id="qh" style="font-weight:400;color:var(--text-3);font-size:12px;line-height:1.4">'+sug(c.st).t+'</span></label><div class="vrow"><button type="button" class="vbtn" id="vr" aria-pressed="false"><i class="ti ti-microphone" aria-hidden="true"></i><span>Record a voice note</span></button><span class="cb">Concept</span><span class="wave" id="vw" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><label>What happened<textarea id="qn" placeholder="Type it, or tap Record and just talk. Example: Called, left a voicemail. Wants to compare after the holidays."></textarea></label><div class="heard" id="vh" hidden></div><button class="btn btn-stamp" type="submit"><i class="ti ti-check" aria-hidden="true"></i>Save update</button></form><p class="okmsg" id="cmsg" role="status"></p><p class="hint">After a quote or a sale, the engine drafts the next touch from your update and the cadence. Have a policy PDF instead? Upload it and approve what it would change.</p></div>';}
   function drawCust(){
     var h='<div class="tr th"><span>Customer</span><span>Status</span><span>Carrier</span><span style="text-align:right">Per month</span></div>';
     C.forEach(function(c,k){if(cf!=='all'&&c.g!==cf)return;
       h+='<button class="tr" aria-pressed="'+(k===sel)+'" data-k="'+k+'"><span class="nm"><span class="av" style="background:'+c.bg+'">'+c.i+'</span><span style="min-width:0"><b>'+c.n+'</b><span class="sub" style="display:block">'+c.lines+'</span></span></span><span><span class="pill '+GL[c.g]+'">'+c.st+'</span></span><span class="sub">'+c.car+'</span><span class="mo">$'+c.mo+'</span></button>';});
     document.getElementById('ctable').innerHTML=h;
     var c=C[sel],d='<div class="top"><span class="av" style="background:'+c.bg+'">'+c.i+'</span><div><h4>'+c.n+'</h4><span class="pill '+GL[c.g]+'">'+c.st+'</span></div></div>'+
-      '<button class="btn btn-stamp" data-open style="margin-bottom:16px"><i class="ti ti-id" aria-hidden="true"></i>Open full profile</button><div class="mini">Next step</div><p style="font-weight:600;color:var(--ink)">'+c.nx+'</p>'+
+      '<button class="btn btn-stamp" data-open style="margin-bottom:16px"><i class="ti ti-id" aria-hidden="true"></i>Open full profile <span class="cb">Concept</span></button><div class="mini">Next step</div><p style="font-weight:600;color:var(--ink)">'+c.nx+'</p>'+
       '<dl><dt>Lines</dt><dd>'+c.lines+'</dd><dt>Carrier</dt><dd>'+c.car+'</dd><dt>Per month</dt><dd>$'+c.mo+'</dd><dt>Email</dt><dd>'+c.em+'</dd><dt>Phone</dt><dd>'+c.ph+'</dd></dl>'+
       '<div class="mini">Notes</div><div class="note">'+c.note+'</div><div class="mini">Recent activity</div><ul class="tl">'+c.ev.map(function(e){return '<li><b>'+e[0]+'</b><span>'+e[1]+'</span></li>'}).join('')+'</ul>';
     document.getElementById('cdet').innerHTML=d+upd(c);
@@ -725,8 +753,8 @@ button.tr:focus-visible{outline:2px solid var(--stamp);outline-offset:-2px}
    {k:'Within reach',p:214,g:'$14 over (7%)',pl:'Text with the $214 number and options to close the gap: bundle or adjust coverage',d:'Hi Daniel, it’s Alex. With a $1,000 deductible I got your auto premium to $214 a month, about $14 over your target. I can also look at bundling or adjusting coverage to close the gap. Want to see those?'},
    {k:'Over target',p:236,g:'$36 over (18%)',pl:'Honest text that the price is still above target, offering to look again near his renewal',d:'Hi Daniel, it’s Alex. Even with a $1,000 deductible the best I could do was $236 a month, which is above your target. I don’t want to push. Want me to look again closer to your renewal?'}];
   function qblock(k,c){if(!c.target)return '';var q=qr[k],chips='<div class="chips" role="group" aria-label="Sample quote results">'+QP.map(function(x,j){return '<button class="chip" data-q="'+j+'" aria-pressed="'+(q===j)+'">'+(q==null?'Try a $'+x.p+' quote':x.k+' · $'+x.p)+'</button>'}).join('')+'</div>';
-    if(q==null)return '<div class="blk"><div class="mini">Quote result · decides what gets written</div><div class="heard">Price target from the call: <b>under $200/mo</b>. The follow-up waits for the revised quote, so it never guesses a price.</div><div class="vrow" style="margin:10px 0 8px"><button class="btn btn-ink" data-q="0"><i class="ti ti-file-upload" aria-hidden="true"></i>Upload the revised quote</button></div><p class="sub" style="white-space:normal;margin-bottom:8px">Or try a sample result:</p>'+chips+'</div>';
-    var x=QP[q];return '<div class="blk"><div class="mini">Quote result · read from the uploaded quote</div><div class="fields"><div class="fld n"><span>New premium</span><b>$'+x.p+'/mo</b></div><div class="fld n"><span>Deductible</span><b>$1,000</b></div><div class="fld"><span>Target</span><b>Under $200/mo</b></div><div class="fld n"><span>Gap to target</span><b>'+x.g+'</b></div></div><div style="margin:12px 0 10px">'+chips+'</div><div class="heard"><b>Path chosen: '+x.k+'</b><br>'+x.d+'</div></div>';}
+    if(q==null)return '<div class="blk"><div class="mini">Quote result · decides what gets written <span class="cb">Concept</span></div><div class="heard">Price target from the call: <b>under $200/mo</b>. The follow-up waits for the revised quote, so it never guesses a price.</div><div class="vrow" style="margin:10px 0 8px"><button class="btn btn-ink" data-q="0"><i class="ti ti-file-upload" aria-hidden="true"></i>Upload the revised quote</button></div><p class="sub" style="white-space:normal;margin-bottom:8px">Or try a sample result:</p>'+chips+'</div>';
+    var x=QP[q];return '<div class="blk"><div class="mini">Quote result · read from the uploaded quote <span class="cb">Concept</span></div><div class="fields"><div class="fld n"><span>New premium</span><b>$'+x.p+'/mo</b></div><div class="fld n"><span>Deductible</span><b>$1,000</b></div><div class="fld"><span>Target</span><b>Under $200/mo</b></div><div class="fld n"><span>Gap to target</span><b>'+x.g+'</b></div></div><div style="margin:12px 0 10px">'+chips+'</div><div class="heard"><b>Path chosen: '+x.k+'</b><br>'+x.d+'</div></div>';}
   function drawList(){document.getElementById('clist').innerHTML=shown.map(function(k){var c=CALLS[k];return '<button class="cl" data-c="'+k+'" aria-pressed="'+(k===csel)+'"><span class="av" style="background:'+c.bg+'">'+c.i+'</span><span><b>'+c.n+'</b><span class="s">'+c.when+' · '+c.dur+'</span></span>'+(c.isNew&&!applied[k]?'<span class="pill p-w">Review</span>':'<span class="pill p-c">Done</span>')+'</button>'}).join('');}
   function drawRes(k){var c=CALLS[k];csel=k;drawList();
     document.getElementById('cres').innerHTML='<div class="rh"><div><div class="mini">'+(c.isNew?'New customer found':'Existing customer')+'</div><h4>'+c.n+'</h4><p class="sub" style="white-space:normal">'+c.when+' · '+c.dur+'</p></div><span class="pill '+(c.isNew?'p-q':'p-l')+'">'+c.status+'</span></div>'+
@@ -792,7 +820,7 @@ button.tr:focus-visible{outline:2px solid var(--stamp);outline-offset:-2px}
   function drawProf(){var c=C[pk],P=mk(pk),h='',tabs=[['ov','Overview',''],['po','Policies · '+P.policies.length,'']].concat(P.quotes.map(function(q){return ['q'+q.id,'Quote '+q.date+' · $'+q.prem,q.status==='Sold'?'s':q.status==='Quoted'?'':'l']})).concat([['add','+ Add quote','add']]);
     if(!tabs.some(function(t){return t[0]===ptab}))ptab='ov';
     var cur=P.quotes.filter(function(q){return q.status!=='Replaced'})[0]||P.quotes[0];
-    h+='<div class="phead"><span class="av" style="background:'+c.bg+'">'+c.i+'</span><div><h2>'+c.n+'</h2><div class="meta2"><span class="pill '+GL[c.g]+'">'+c.st+'</span><span><i class="ti ti-phone" aria-hidden="true"></i> '+c.ph+'</span><span><i class="ti ti-mail" aria-hidden="true"></i> '+c.em+'</span></div></div><div class="pact"><button class="btn btn-stamp" data-t="add"><i class="ti ti-plus" aria-hidden="true"></i>New quote</button><button class="btn btn-quiet" data-t="add"><i class="ti ti-file-upload" aria-hidden="true"></i>Upload a quote</button></div></div>';
+    h+='<div class="phead"><span class="av" style="background:'+c.bg+'">'+c.i+'</span><div><h2>'+c.n+'</h2><div class="meta2"><span class="cb" style="margin:0">Concept</span><span class="pill '+GL[c.g]+'">'+c.st+'</span><span><i class="ti ti-phone" aria-hidden="true"></i> '+c.ph+'</span><span><i class="ti ti-mail" aria-hidden="true"></i> '+c.em+'</span></div></div><div class="pact"><button class="btn btn-stamp" data-t="add"><i class="ti ti-plus" aria-hidden="true"></i>New quote</button><button class="btn btn-quiet" data-t="add"><i class="ti ti-file-upload" aria-hidden="true"></i>Upload a quote</button></div></div>';
     h+='<div class="ptabs" role="tablist" aria-label="Customer sections">'+tabs.map(function(t){return '<button class="ptab'+(t[2]==='add'?' add':'')+'" role="tab" aria-selected="'+(t[0]===ptab)+'" data-t="'+t[0]+'">'+(t[2]==='s'||t[2]==='l'||(t[0].charAt(0)==='q'&&t[2]===''&&t[0]!=='ov')?'<i class="d '+t[2]+'"></i>':'')+t[1]+'</button>'}).join('')+'</div>';
     if(pflash){h+='<div class="heard" style="margin-bottom:18px">'+pflash+'</div>';pflash='';}
     h+='<div role="tabpanel">';
@@ -827,9 +855,56 @@ button.tr:focus-visible{outline:2px solid var(--stamp);outline-offset:-2px}
   det.addEventListener('click',function(e){if(e.target.closest('[data-open]'))openProfile(sel);});
   drawProf();
 
+  /* ---------- how this works bubbles ---------- */
+  var HW={
+   today:{t:"Today: the AI writes the follow-ups, you approve them",l:"Before you open the app, the engine has already worked out who needs a message today and written it. Your job is to read, approve and move on.",i:[
+    ["Drafts ready for approval","Each morning the engine compares every customer's last interaction with their cadence, for example a check-in 2 days after a quote and another at day 7. When a touch is due, GPT-4.1 mini writes an email and a text from that customer's record, notes and language.","built",1],
+    ["Approve, edit or skip","Nothing sends on its own. Approve sends the day's emails in the morning and the texts in the afternoon. Edit lets you change a draft first. Skip holds it for a day.","built",0],
+    ["How this was written","Every draft shows its reasoning: the last interaction, the cadence rule that fired, what the AI read, and why both channels were used. It is there so you can trust the draft or catch a mistake.","",1],
+    ["Today's run","A log of what the engine did without you. Do-not-contact customers never get a draft, and a reply from a customer pauses their cadence.","",0],
+    ["14-day strip and carrier counts","The strip shows how many drafts come due each day so a busy week never surprises you. The carrier panel counts bound policies by carrier, by month and by year.","",0],
+    ["Drafts that adapt to voice notes and calls","When a voice note or a call changes the plan, for example a customer who wants to wait until January, the draft in this queue is already adjusted. See Customers and Calls.","concept",1]]},
+   customers:{t:"Customers: the record the AI writes from",l:"Every draft is built from what is on this record, so keeping it current keeps the follow-up accurate. The AI helps you keep it current.",i:[
+    ["Status and next step","The status (quoting, stalled, customer, win back) decides which cadence runs. Change it and the engine reschedules the next touch.","built",0],
+    ["Quick update","Log what happened in a few seconds. The next follow-up date fills in from the cadence for that status, and you can overwrite it.","built",0],
+    ["Voice note","Tap record and say what happened the way you would tell a coworker. Speech-to-text transcribes it, then the AI picks out timing, objections, price targets and preferences. It moves the next follow-up date and sets the tone of the next draft. You review the transcript before saving.","concept",1],
+    ["Open full profile","Opens the customer's page with their quotes, policies, vehicles and VINs. It has its own help bubble.","concept",0]]},
+   calls:{t:"Calls: the AI listens so you do not have to type notes",l:"Upload a recording or connect your phone system. The engine turns each call into a customer record, a plain summary and a follow-up plan.",i:[
+    ["Upload or connect","Upload an audio file, or connect Zoom Phone, RingCentral, Dialpad or Teams so recorded calls arrive on their own.","concept",0],
+    ["Transcribe and identify the caller","Speech-to-text writes the transcript. The AI then matches the caller to an existing customer by name and number, or recognizes a new one.","concept",1],
+    ["Fill in the customer record","The AI pulls out names, contact details, lines of coverage, current carrier and premium, renewal date and driving history. Fields it found are marked new.","concept",1],
+    ["What happened, in plain words","A short summary of the call, so the next person who opens the record knows the story without listening.","concept",1],
+    ["Follow-up it will start","The AI sets the status and schedules drafts from the call. A promise made on the call, like options by tomorrow, becomes a draft due tomorrow.","concept",1],
+    ["Quote result","For a price-sensitive customer, upload the revised quote. The engine compares the new premium with the customer's target and picks one of three messages: a closing message, options to close the gap, or an honest over-target note. The numbers come from the document, so it never guesses a price.","concept",1],
+    ["Approval and consent","Nothing is created or sent until you approve. Recording laws differ by state, so the system can add a consent line to your greeting.","concept",0]]},
+   profile:{t:"Customer profile: every quote and policy in one place",l:"One page per customer with their whole history. Quotes and policies are read from documents by the AI, so you are not retyping them.",i:[
+    ["Overview","The latest quote, current policies, next step, notes and activity, so you see the whole relationship before you pick up the phone.","concept",0],
+    ["Policies","Each policy with carrier, number, term and renewal date, plus the vehicles or property it covers, including VINs and addresses.","concept",0],
+    ["One tab per quote","Every quote gets its own tab with premium by line, coverages and what is covered. A newer quote marks the older one as replaced.","concept",0],
+    ["Upload a quote or a policy","The AI reads the PDF, pulls out the fields, and decides whether it is a quote or a sold policy by looking for a policy number and an effective date. Quotes become tabs. Sold policies go straight to Policies. Check the fields against the document, since the AI can misread one.","concept",1],
+    ["Mark as sold or lost","Selling moves the quote into Policies and starts the welcome follow-up automatically. Lost hands the customer to the win-back cadence.","concept",1],
+    ["Create a quote","No document? Enter it by hand and it gets the same tab.","concept",0]]},
+   renewals:{t:"Renewals: the AI starts the reshop conversation early",l:"Every bound policy renews on its own clock. The engine watches those dates so you reach the customer before they start shopping.",i:[
+    ["12-month timeline","A red dot is a policy renewing that month, with the customer's first name under it.","",0],
+    ["Reshop draft, 30 days ahead","Thirty days before a renewal the engine writes a reshop email and text. You approve it in the Today queue.","built",1],
+    ["Steps on each card","Shows what is already done and what is waiting for your approval, with the dates.","",0]]},
+   pipeline:{t:"Pipeline: where every conversation stands",l:"Customers grouped by stage. The stage comes from their status, and the status decides which follow-up runs.",i:[
+    ["Columns","New quotes, stalled, customers and win back, each with its monthly premium.","",0],
+    ["Why it is stalled","Labels like needs documents, price concern and waiting on money come from the last interaction. Each one has its own cadence and wording.","built",1],
+    ["Totals","Bound, quoted and renewing premium per month, added up from the cards.","",0]]}
+  };
+  function hwHTML(k){var d=HW[k];return '<div class="hwrow"><button class="hwb" aria-expanded="false" aria-controls="hw-'+k+'" data-hw="'+k+'"><i class="ti ti-sparkles" aria-hidden="true"></i>How this works</button><div class="hwp" id="hw-'+k+'" role="region" aria-label="How this works" hidden><div class="hwi"><button class="hwx" data-hwx="'+k+'" aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button><h3>'+d.t+'</h3><p class="lead">'+d.l+'</p><ul class="hwl">'+d.i.map(function(x){return '<li><b>'+x[0]+(x[2]?' <span class="bd '+x[2]+'">'+(x[2]==='built'?'Built':'Concept')+'</span>':'')+(x[3]?' <span class="bd ai">AI</span>':'')+'</b><p>'+x[1]+'</p></li>'}).join('')+'</ul><div class="hwn"><b>Concept demo.</b> <span class="bd concept">Concept</span> items are theoretical: they were designed as part of the implementation plan but are not built yet. <span class="bd built">Built</span> items are in the original CRM. The data here is made up.</div></div></div></div>';}
+  Object.keys(HW).forEach(function(k){document.getElementById('v-'+k).insertAdjacentHTML('afterbegin',hwHTML(k));});
+  function closeHW(){document.querySelectorAll('.hwp').forEach(function(p){p.hidden=true});document.querySelectorAll('.hwb').forEach(function(b){b.setAttribute('aria-expanded','false')});}
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-hw]'),x=e.target.closest('[data-hwx]');
+    if(b){var p=document.getElementById('hw-'+b.dataset.hw),open=p.hidden;closeHW();p.hidden=!open;b.setAttribute('aria-expanded',open);if(open)p.scrollIntoView({block:'nearest',behavior:'smooth'});return;}
+    if(x){closeHW();var bb=document.querySelector('[data-hw="'+x.dataset.hwx+'"]');if(bb)bb.focus();return;}
+    if(!e.target.closest('.hwp'))closeHW();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeHW();});
+
   /* ---------- nav ---------- */
   var NV=document.querySelectorAll('nav button'),VS=['today','customers','profile','calls','renewals','pipeline'];
-  function show(v){if(VS.indexOf(v)<0)v='today';VS.forEach(function(n){document.getElementById('v-'+n).hidden=n!==v});NV.forEach(function(b){if(b.dataset.view===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(v==='profile')NV[1].setAttribute('aria-current','page');window.scrollTo(0,0);}
+  function show(v){closeHW();if(VS.indexOf(v)<0)v='today';VS.forEach(function(n){document.getElementById('v-'+n).hidden=n!==v});NV.forEach(function(b){if(b.dataset.view===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(v==='profile')NV[1].setAttribute('aria-current','page');window.scrollTo(0,0);}
   NV.forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.view;try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}show(v)})});
   window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
   show(location.hash.slice(1)||'today');
