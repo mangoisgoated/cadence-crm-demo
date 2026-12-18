@@ -396,6 +396,101 @@ body.hw-seen .hwhint{display:none}
 .bd.ai{background:var(--ink);color:var(--paper)}
 .hwn{margin-top:12px;background:var(--paper);border-radius:12px;padding:11px 13px;font-size:12.5px;color:var(--text-2);line-height:1.5}
 .hwn b{color:var(--ink)}
+html,body{overflow-x:clip}
+.nw{animation:nw 1.3s ease-out both;border-radius:3px}
+@keyframes nw{from{background:rgba(184,138,46,.5)}to{background:transparent}}
+@keyframes fadein{to{opacity:1;transform:none}}
+@keyframes pop2{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}
+@keyframes bump{50%{transform:scale(1.1)}}
+.big b.bump{animation:bump .4s var(--ease)}
+.flyi{position:fixed;z-index:70;pointer-events:none;font-size:22px;color:var(--ink);background:var(--card);border-radius:10px;padding:7px;box-shadow:0 8px 20px -6px rgba(20,33,58,.45);opacity:0}
+.sweep{position:absolute;top:0;bottom:0;left:0;width:2px;background:linear-gradient(transparent,#fff,transparent);box-shadow:0 0 18px 6px rgba(255,255,255,.35);animation:sweepx 2.4s linear both;pointer-events:none;z-index:2}
+@keyframes sweepx{from{left:0}to{left:100%}}
+.runlog li{transition:opacity .3s}
+.runlog.pre li{opacity:.25}
+.runlog li.live b{color:var(--stamp)}
+.tune{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:12px 16px 0}
+.tune .mini{margin:0 4px 0 0}
+.tune .chip{padding:4px 10px;font-size:12.5px}
+.body.rw{min-height:110px;background:linear-gradient(90deg,rgba(20,33,58,.05),rgba(20,33,58,.13),rgba(20,33,58,.05));background-size:200% 100%;animation:shim .8s linear infinite;border-radius:8px}
+.body.rw>*{opacity:0}
+@keyframes shim{to{background-position:-200% 0}}
+.wave.live{height:30px;gap:2px}
+.wave.live i{animation:none;width:3px;height:4px;transition:height 70ms linear}
+.vflow{display:grid;gap:8px;margin-top:10px}
+.vflow .ch2{display:grid;grid-template-columns:72px 30px minmax(0,1fr);gap:8px;align-items:center;font-size:12.5px;opacity:0;transform:translateX(-6px);animation:fadein .4s var(--ease) forwards}
+.vflow .k{font:600 10px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.vflow .ln2{height:2px;background:var(--stamp);transform-origin:left;animation:drawln .5s var(--ease) both;position:relative}
+.vflow .ln2::after{content:"";position:absolute;right:-1px;top:-3px;border-left:6px solid var(--stamp);border-top:4px solid transparent;border-bottom:4px solid transparent}
+@keyframes drawln{from{transform:scaleX(0)}}
+.vflow b{color:var(--ink)}
+.heard mark{background:linear-gradient(transparent 55%,rgba(216,69,42,.28) 55%);color:inherit}
+.listen{display:grid;gap:14px;margin-top:14px}
+.lw{display:flex;gap:3px;align-items:center;height:56px;background:var(--paper);border-radius:12px;padding:0 14px;overflow:hidden}
+.lw i{flex:1;max-width:5px;background:var(--ink);border-radius:3px;height:6px;animation:lwv 1s ease-in-out infinite}
+@keyframes lwv{0%,100%{height:6px}50%{height:40px}}
+.lcols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+.lcols .fields{grid-template-columns:1fr}
+.listen .tx p{opacity:0;transform:translateY(6px);animation:fadein .45s var(--ease) forwards}
+.fld.empty b{color:var(--text-3);font-weight:500}
+.fld.pop{animation:pop2 .5s var(--ease)}
+.ghost{position:fixed;z-index:70;pointer-events:none;background:var(--ink);color:var(--paper);font:600 12px var(--sans);padding:4px 9px;border-radius:999px;white-space:nowrap;opacity:0}
+.cad{position:relative;height:62px;margin:8px 22px 0}
+.cad .trk,.cad .fill{position:absolute;left:0;right:0;top:26px;height:4px;border-radius:2px;background:var(--line-2)}
+.cad .fill{background:var(--stamp);transform-origin:left;transform:scaleX(0);transition:transform .25s var(--ease)}
+.cad .nd{position:absolute;top:19px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--card);box-shadow:0 0 0 2px var(--line-2);transition:transform .25s var(--ease),box-shadow .2s,background .2s}
+.cad .nd.on{background:var(--stamp);box-shadow:0 0 0 2px var(--stamp)}
+.cad .nd.cur{transform:scale(1.25);box-shadow:0 0 0 6px rgba(216,69,42,.22),0 0 0 2px var(--stamp)}
+.cad .dl{position:absolute;top:44px;font-size:11px;color:var(--text-3);transform:translateX(-50%);white-space:nowrap}
+.cad .dt{position:absolute;top:0;font:italic 500 13px var(--serif);color:var(--ink);transform:translateX(-50%);white-space:nowrap}
+.cadr{width:100%;accent-color:var(--stamp);margin:6px 0 10px}
+.cprev{background:var(--paper);border-radius:12px;padding:12px 14px;display:grid;gap:8px;font-size:13.5px;line-height:1.5}
+.cprev b{color:var(--ink)}
+.doc{position:relative;background:#fff;border-radius:10px;box-shadow:0 0 0 1px var(--line-2),0 12px 28px -14px rgba(20,33,58,.4);padding:14px 16px;overflow:hidden;margin-top:14px}
+.doc .ln{display:block;height:7px;border-radius:4px;background:rgba(20,33,58,.1);margin:9px 0}
+.doc .df{display:inline-block;padding:3px 8px;border-radius:5px;font:600 12px var(--sans);color:var(--ink);background:rgba(20,33,58,.06);margin:3px 6px 3px 0;transition:background .2s,box-shadow .2s}
+.doc .df.hit{background:#fff3cf;box-shadow:0 0 0 2px var(--brass)}
+.doc .scanl{position:absolute;left:0;right:0;height:46px;top:-46px;background:linear-gradient(transparent,rgba(184,138,46,.28));border-bottom:2px solid var(--brass);animation:scany 2.4s linear both}
+@keyframes scany{to{top:100%}}
+.dlist{display:grid;gap:6px;margin-top:12px;font-size:13.5px}
+.dlist div{display:flex;justify-content:space-between;gap:10px;opacity:0;transform:translateY(4px);animation:fadein .4s var(--ease) forwards;border-bottom:1px dashed var(--line-2);padding-bottom:5px}
+.dlist b{color:var(--ink)}
+.sstamp{position:absolute;right:14px;top:36px;border:3px solid var(--ok);color:var(--ok);font:700 22px var(--sans);letter-spacing:.14em;padding:4px 12px;border-radius:8px;opacity:0;animation:slam .6s cubic-bezier(.2,1.6,.4,1) forwards;background:rgba(255,255,255,.8)}
+@keyframes slam{0%{opacity:0;transform:rotate(-10deg) scale(2.2)}100%{opacity:.95;transform:rotate(-10deg) scale(1)}}
+.fresh{animation:slidein .7s var(--ease) both}
+@keyframes slidein{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.kc{position:relative;cursor:grab}.kc.drag{opacity:.4}
+.col{transition:background .16s,box-shadow .16s}
+.col.over{background:rgba(216,69,42,.09);box-shadow:inset 0 0 0 2px var(--stamp)}
+.kc .nxt{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12px;color:var(--text-2)}
+.kc .mv{margin-top:6px;font-size:12px;font-weight:600;color:var(--text-3);border-radius:6px;padding:3px 0}
+.kc .mv:hover{color:var(--ink)}.kc .mv:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.bstamp{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.bstamp b{border:3px solid var(--ok);color:var(--ok);font:700 20px var(--sans);letter-spacing:.14em;padding:3px 12px;border-radius:8px;background:rgba(255,253,248,.88);animation:slam .5s cubic-bezier(.2,1.6,.4,1) both,fadeout .4s 1.1s forwards}
+@keyframes fadeout{to{opacity:0}}
+.in .bar{transform-origin:bottom;animation:growy .7s var(--ease) both}
+@keyframes growy{from{transform:scaleY(0)}}
+.in .pipe i{transform-origin:left;animation:growx .8s var(--ease) both}
+@keyframes growx{from{transform:scaleX(0)}}
+.in .mcol .dot,.in .mcol .gh,.in .cell{animation:pop2 .6s var(--ease) both}
+.in .col,.in .rc{animation:rise .5s var(--ease) both}
+.tourb{display:inline-flex;gap:6px;align-items:center;padding:7px 12px;border-radius:999px;font-weight:600;font-size:13px;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);transition:background .16s,color .16s;white-space:nowrap}
+.tourb:hover{background:var(--ink);color:var(--paper)}
+.tourb:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+#tourov{position:fixed;inset:0;z-index:90}
+#tourov[hidden]{display:none}
+.tspot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(20,33,58,.66),0 0 0 3px #fff;transition:top .35s var(--ease),left .35s var(--ease),width .35s var(--ease),height .35s var(--ease);pointer-events:none}
+.tcard{position:fixed;width:min(340px,calc(100vw - 24px));background:var(--card);border-radius:16px;padding:16px 18px 14px;box-shadow:0 24px 60px -16px rgba(0,0,0,.55);transition:top .35s var(--ease),left .35s var(--ease)}
+.tcard h4{font:500 21px/1.2 var(--serif);color:var(--ink);margin:2px 0 6px;padding-right:60px}
+.tcard p{font-size:14px;color:var(--text-2);line-height:1.5}
+.tbar{display:flex;align-items:center;gap:8px;margin-top:14px}
+.tbar .btn{padding:8px 14px;font-size:13.5px}
+.tdots{display:flex;gap:5px;margin:0 auto}.tdots i{width:7px;height:7px;border-radius:50%;background:var(--line-2)}.tdots i.on{background:var(--stamp)}
+.tskip{position:absolute;top:14px;right:16px;font-size:12.5px;color:var(--text-3);text-decoration:underline}
+.tskip:hover{color:var(--ink)}
+.tskip:focus-visible,.tcard .btn:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.nw,.sweep,.in *,.fresh,.sstamp,.bstamp b,.lw i,.listen .tx p,.vflow .ch2,.dlist div,.scanl{animation:none!important}.listen .tx p,.vflow .ch2,.dlist div{opacity:1;transform:none}}
+@media (max-width:640px){.tourb span{display:none}.lcols{grid-template-columns:1fr}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .rise{animation:rise .5s var(--ease) both}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}*{transition:none!important}}
@@ -446,6 +541,7 @@ body.hw-seen .hwhint{display:none}
       <button data-view="today" aria-current="page">Today</button><button data-view="customers">Customers</button><button data-view="calls">Calls <span class="cb">Concept</span></button><button data-view="renewals">Renewals</button><button data-view="pipeline">Pipeline</button>
     </nav>
     <div class="rail-r">
+      <button class="tourb" id="tourBtn" aria-label="Start the 60 second tour"><i class="ti ti-route" aria-hidden="true"></i><span>60-second tour</span></button>
       <label class="search"><i class="ti ti-search" aria-hidden="true"></i><input placeholder="Search customers" aria-label="Search customers"></label>
       <span class="tag">Demo</span>
       <span class="avatar" aria-label="Alex, agent">AX</span>
@@ -466,6 +562,7 @@ body.hw-seen .hwhint{display:none}
         <p class="proglab" id="proglab">0 of 4 approved</p>
         <button class="btn btn-stamp" id="approveAll"><i class="ti ti-checks" aria-hidden="true"></i>Approve all 4</button>
         <button class="btn btn-ghost-l" id="reviewOne">Review one by one</button>
+        <button class="btn btn-ghost-l" id="watch"><i class="ti ti-player-play" aria-hidden="true"></i>Watch the engine work</button>
       </div>
       <div>
         <div class="strip-h"><h2>Drafts due, next 14 days</h2><span>The engine prepares each one the morning it's due</span></div>
@@ -569,11 +666,38 @@ body.hw-seen .hwhint{display:none}
       <section class="panel cres" id="cres" aria-live="polite"><div class="cempty"><i class="ti ti-headphones" aria-hidden="true"></i><b>Nothing selected</b><span>Upload the sample call, or open a recent one.</span></div></section>
     </div>
   </div>
+  <div id="tourov" hidden><div class="tspot" id="tspot"></div><div class="tcard" id="tcard" role="dialog" aria-label="Guided tour"><button class="tskip" data-tx>Skip tour</button><div class="mini" id="tstep"></div><h4 id="tth"></h4><p id="ttx"></p><div class="tbar"><button class="btn btn-quiet" data-tp>Back</button><span class="tdots" id="tdots"></span><button class="btn btn-ink" data-tn>Next</button></div></div></div>
   <p class="foot">Sample data only. Nothing here is real and nothing is sent.</p>
 </div>
 
 <script>
 (function(){
+  var RMQ=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)'),REDUCE=!!(RMQ&&RMQ.matches),typeSeq=0;try{RMQ.addEventListener('change',function(){REDUCE=RMQ.matches})}catch(_){}
+  function $(q,r){return (r||document).querySelector(q)}
+  function $$(q,r){return [].slice.call((r||document).querySelectorAll(q))}
+  function wait(ms){return new Promise(function(r){setTimeout(r,REDUCE?0:ms)})}
+  function tween(node,from,to,ms,fmt){var set=function(v){if(node.nodeType===3)node.nodeValue=v;else node.textContent=v},f0=fmt||function(v){return Math.round(v)};
+    if(REDUCE||from===to){set(f0(to));return}var t0=performance.now(),tk=node._tw=(node._tw||0)+1;(function f(t){if(node._tw!==tk)return;var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);set(f0(from+(to-from)*e));if(k<1)requestAnimationFrame(f)})(t0);setTimeout(function(){if(node._tw===tk)set(f0(to))},ms+150);}
+  function typeHTML(el,html,ms){
+    if(REDUCE){el.innerHTML=html;return Promise.resolve();}
+    var toks=html.split(/(<[^>]+>)/).filter(Boolean),words=[],out='',i=0,token=++typeSeq;el._tt=token;
+    toks.forEach(function(t){if(t.charAt(0)==='<')words.push({tag:t});else t.split(/(\s+)/).filter(Boolean).forEach(function(w){words.push({w:w})})});
+    return new Promise(function(res){(function step(){if(el._tt!==token||i>=words.length){res();return}
+      var x=words[i++],sp=!x.tag&&/^\s+$/.test(x.w);
+      out+=x.tag?x.tag:(sp?x.w:'<span class="nw">'+x.w+'</span>');el.innerHTML=out;
+      if(x.tag||sp)step();else setTimeout(step,ms);})();});}
+  function typeValue(ta,text,ms){if(REDUCE){ta.value=text;return Promise.resolve();}
+    var ws=text.split(/(\s+)/).filter(Boolean),i=0;ta.value='';
+    return new Promise(function(res){(function step(){if(i>=ws.length){res();return}ta.value+=ws[i++];if(/^\s+$/.test(ws[i-1]))step();else setTimeout(step,ms);})();});}
+  function fly(id,delay){if(REDUCE)return;var el=$('#dc-'+id+' .av'),tg=$('#left');if(!el||!tg)return;var a=el.getBoundingClientRect(),b=tg.getBoundingClientRect();
+    ['ti-mail','ti-message'].forEach(function(ic,j){var q=document.createElement('i');q.className='ti '+ic+' flyi';q.style.left=(a.left+8)+'px';q.style.top=(a.top+8)+'px';document.body.appendChild(q);
+      var dx=b.left+b.width/2-a.left-8,dy=b.top+b.height/2-a.top-8;
+      q.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(dx*.45)+'px,'+(dy*.45-70-j*36)+'px) scale(1.25) rotate('+(j?18:-18)+'deg)',opacity:1,offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale(.35)',opacity:0}],{duration:900,delay:delay+j*130,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).onfinish=function(){q.remove()};});}
+  var seenV={};
+  function animateIn(v){if(seenV[v])return;seenV[v]=1;var el=$('#v-'+v);if(!el)return;el.classList.add('in');
+    $$('.kpis b,.book b,.legend b,.break b,.big2',el).forEach(function(b){var n0=b.firstChild;if(!n0||n0.nodeType!==3)return;var m=n0.nodeValue.trim().match(/^(\$?)([\d,]+)$/);if(!m)return;var pre=m[1],n=+m[2].replace(/,/g,'');
+      tween(n0,0,n,800,function(v){return (n0.nodeValue.match(/^\s*/)[0])+pre+Math.round(v).toLocaleString('en-US')});});
+    setTimeout(function(){el.classList.remove('in')},1700);}
   /* ---------- today: approval queue ---------- */
   var D=[
    {id:'tw',i:'TW',bg:'#f3e4d8',n:'Tom Whitfield',line:'Welcome after policy bound · Home, Travelers',late:'40d overdue',cls:'late',step:1,of:3,email:'10:00 AM',text:'2:00 PM',
@@ -604,7 +728,7 @@ body.hw-seen .hwhint{display:none}
     '<div class="okline"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Approved. Email goes at '+d.email+', text at '+d.text+'.</span><button data-u="'+d.id+'">Undo</button></div>'+
     '<div class="dc-body"'+(k===0?'':' hidden')+'>'+
       '<div class="letter"><div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-tab="e" data-for="'+d.id+'"><i class="ti ti-mail" aria-hidden="true"></i>Email</button><button class="tab" role="tab" aria-selected="false" data-tab="t" data-for="'+d.id+'"><i class="ti ti-message" aria-hidden="true"></i>Text</button><span class="when" data-w="'+d.id+'">Sends '+d.email+'</span></div>'+
-      '<div data-e="'+d.id+'"><div class="subject">Subject<b>'+d.subj+'</b></div><div class="body">'+d.em.map(function(p){return '<p>'+p+'</p>'}).join('')+'</div></div>'+
+      '<div class="tune" data-tune="'+d.id+'"><span class="mini">Rewrite</span>'+tuneChips(d.id)+'</div>'+'<div data-e="'+d.id+'"><div class="subject">Subject<b>'+d.subj+'</b></div><div class="body">'+d.em.map(function(p){return '<p>'+p+'</p>'}).join('')+'</div></div>'+
       '<div data-x="'+d.id+'" hidden><div class="subject">To<b>'+d.ph+'</b></div><div class="body"><p>'+d.tx+'</p></div></div></div>'+
       '<details class="why"'+(k===0?' open':'')+'><summary><i class="ti ti-bulb" aria-hidden="true"></i>How this was written<i class="ti ti-chevron-down" aria-hidden="true"></i></summary><ol>'+d.why.map(function(w){return '<li><div><b>'+w[0]+'</b><span>'+w[1]+'</span></div></li>'}).join('')+'</ol></details>'+
       '<div class="ctas"><button class="btn btn-ink" data-a="'+d.id+'"><i class="ti ti-check" aria-hidden="true"></i>Approve and send</button><button class="btn btn-quiet"><i class="ti ti-pencil" aria-hidden="true"></i>Edit</button><button class="btn btn-quiet" data-s="'+d.id+'"><i class="ti ti-player-skip-forward" aria-hidden="true"></i>Skip today</button><span class="grow">Email '+d.email+' · Text '+d.text+'</span></div>'+
@@ -612,7 +736,7 @@ body.hw-seen .hwhint{display:none}
   QU.innerHTML=D.map(dcHTML).join('');
   function sync(){
     var n=Object.keys(ap).filter(function(k){return ap[k]==='a'}).length,left=D.length-Object.keys(ap).length;
-    document.getElementById('left').textContent=left;
+    var LE=document.getElementById('left');if(!running){tween(LE,+LE.textContent||0,left,450);LE.classList.remove('bump');void LE.offsetWidth;LE.classList.add('bump');}
     document.getElementById('leftlab').textContent=left?'drafts ready for your approval':'all caught up';
     document.getElementById('progbar').style.width=(n/D.length*100)+'%';
     document.getElementById('proglab').textContent=n+' of '+D.length+' approved'+(Object.keys(ap).length-n?' · '+(Object.keys(ap).length-n)+' skipped':'');
@@ -621,7 +745,68 @@ body.hw-seen .hwhint{display:none}
     document.getElementById('empty').style.display=left===0?'block':'none';
     D.forEach(function(d){var el=document.getElementById('dc-'+d.id);el.classList.toggle('done',ap[d.id]==='a');el.classList.toggle('skipped',ap[d.id]==='s');});
   }
-  function approve(id){ap[id]='a';sync();}
+  function approve(id){ap[id]='a';fly(id,0);sync();}
+  var TN={
+   tw:{short:{em:['Hi Tom,','Welcome, and thank you for trusting me with your <mark class="fill">Travelers home policy</mark>. Reach out any time you have questions.','Alex'],tx:'Hi Tom, Alex here. Welcome! Text me anytime about your new Travelers policy.'},
+    warm:{em:['Hi Tom,','I am so glad you chose us. Welcome! If anything about your <mark class="fill">Travelers policy</mark> feels unclear, or you just want to say hi, I am always happy to help.','I will check in once you have had time to settle in.','Warmly,<br>Alex · Demo Insurance Agency'],tx:'Hi Tom, it is Alex! So glad you are with us. Anything about your new policy, just ask. Happy to help.'},
+    formal:{em:['Dear Mr. Whitfield,','Thank you for selecting our agency. This message confirms your <mark class="fill">Travelers homeowners policy</mark> and offers my assistance with any questions regarding coverage or next steps.','I will follow up once you have had an opportunity to review your documents.','Sincerely,<br>Alex · Demo Insurance Agency'],tx:'Dear Mr. Whitfield, this is Alex from Demo Insurance Agency. Thank you for your business. Please contact me with any questions about your new policy.'}},
+   db:{short:{em:['Hi Daniel,','Want me to rerun your auto quote with <mark class="fill">different deductibles</mark>? It takes me a few minutes.','Alex'],tx:'Hi Daniel, Alex here. Want me to rerun your auto quote with different deductibles?'},
+    warm:{em:['Hi Daniel,','I have been thinking about your auto quote. If the price felt like a stretch, I would love to <mark class="fill">try a higher deductible</mark> and see what we can do. No pressure at all.','Let me know and I will get it done quickly.','Thanks,<br>Alex · Demo Insurance Agency'],tx:'Hi Daniel, it is Alex. If the price felt high, I would be glad to try different deductibles for you. No pressure!'},
+    formal:{em:['Dear Mr. Brooks,','Following up on the auto quote we reviewed. Should the premium be a concern, I can <mark class="fill">revise the coverage limits and deductibles</mark> to present an alternative.','Please let me know if you would like me to proceed.','Sincerely,<br>Alex · Demo Insurance Agency'],tx:'Dear Mr. Brooks, this is Alex. Would you like me to revise your auto quote with alternative deductibles?'}},
+   jo:{short:{em:['Hi James,','Send me the other quote and I will <mark class="fill">line the coverage up side by side</mark> for you.','Alex'],tx:'Hi James, Alex here. Send over the other quote and I will compare them for you.'},
+    warm:{em:['Hi James,','Shopping around is smart. If you share the other quote, I would be happy to <mark class="fill">compare them side by side</mark> so you can pick with confidence.','Whatever you decide, I am glad to help.','Thanks,<br>Alex · Demo Insurance Agency'],tx:'Hi James, it is Alex. Smart to compare! Send me the other quote and I will help you sort it out.'},
+    formal:{em:['Dear Mr. Okafor,','I understand you are evaluating several options. Should you provide the competing quotation, I will prepare a <mark class="fill">side by side coverage comparison</mark>.','I look forward to hearing from you.','Sincerely,<br>Alex · Demo Insurance Agency'],tx:'Dear Mr. Okafor, this is Alex. I can prepare a coverage comparison if you share your other quotation.'}},
+   sd:{short:{em:['Hola Sofia,','¿Le preparo opciones de <mark class="fill">seguro de inquilino</mark>? Con gusto.','Alex'],tx:'Hola Sofia, soy Alex. ¿Le preparo opciones de seguro de inquilino?'},
+    warm:{em:['Hola Sofia,','Fue un gusto ayudarle con su auto. Me comentó que le interesaba un <mark class="fill">seguro de inquilino</mark>, ¿le gustaría que le prepare algunas opciones? Sin compromiso.','Cuando usted quiera.','Un abrazo,<br>Alex · Demo Insurance Agency'],tx:'Hola Sofia, soy Alex. ¡Fue un gusto ayudarle! ¿Quiere que le prepare opciones de seguro de inquilino? Sin compromiso.'},
+    formal:{em:['Estimada Sra. Delgado,','Me permito dar seguimiento a su interés en un <mark class="fill">seguro de inquilino</mark>. Con gusto prepararé algunas opciones para su consideración.','Quedo a sus órdenes.','Atentamente,<br>Alex · Demo Insurance Agency'],tx:'Estimada Sra. Delgado, le escribe Alex. Con gusto preparo opciones de seguro de inquilino para su consideración.'}}};
+  function tuneChips(id){return [['orig','Original'],['short','Shorter'],['warm','Warmer'],['formal','More formal']].map(function(t){return '<button class="chip" data-tone="'+t[0]+'" data-for="'+id+'" aria-pressed="'+(t[0]==='orig')+'"><i class="ti ti-sparkles" aria-hidden="true" style="margin-right:4px;opacity:.7"></i>'+t[1]+'</button>'}).join('');}
+  function rewrite(chip){var id=chip.dataset.for,tone=chip.dataset.tone,root=$('#dc-'+id),d=D.filter(function(x){return x.id===id})[0],isE=!$('[data-e]',root).hidden,pp=function(a){return a.map(function(x){return '<p>'+x+'</p>'}).join('')};
+    $$('.tune .chip',root).forEach(function(o){o.setAttribute('aria-pressed',o===chip)});
+    var eb=$('[data-e] .body',root),xb=$('[data-x] .body',root),emH=tone==='orig'?pp(d.em):pp(TN[id][tone].em),txH=tone==='orig'?'<p>'+d.tx+'</p>':'<p>'+TN[id][tone].tx+'</p>';
+    var vis=isE?eb:xb,hid=isE?xb:eb;hid.innerHTML=isE?txH:emH;vis.classList.add('rw');
+    wait(550).then(function(){vis.classList.remove('rw');return typeHTML(vis,isE?emH:txH,34)});}
+  var running=false;
+  function runEngine(){if(running)return;running=true;var btn=$('#watch');btn.disabled=true;btn.style.opacity=.5;
+    ap={};var cards=$$('#queue .dc'),LE=$('#left'),lis=$$('.runlog li'),rl=$('.runlog'),st=$('#strip');
+    cards.forEach(function(c){c.classList.remove('rise','done','skipped');c.style.transition='none';c.style.opacity=0;c.style.transform='translateY(12px)'});
+    LE.textContent='0';$('#leftlab').textContent='checking your customers…';$('#progbar').style.width='0%';$('#proglab').textContent='0 of 4 approved';$('#empty').style.display='none';
+    rl.classList.add('pre');lis.forEach(function(l){l.classList.remove('live');l.style.opacity=''});
+    var sw=document.createElement('div');sw.className='sweep';st.appendChild(sw);
+    (async function(){
+      window.scrollTo({top:0,behavior:REDUCE?'auto':'smooth'});
+      for(var i=0;i<2;i++){lis[i].classList.add('live');lis[i].style.opacity=1;await wait(950);}
+      await wait(500);sw.remove();
+      $('#leftlab').textContent='drafts ready for your approval';tween(LE,0,4,1000);
+      lis[2].classList.add('live');lis[2].style.opacity=1;
+      for(var j=0;j<cards.length;j++){cards[j].style.transition='opacity .45s var(--ease),transform .45s var(--ease)';cards[j].style.opacity=1;cards[j].style.transform='none';await wait(280);}
+      var body=$('#dc-tw [data-e] .body'),d0=D[0];if(body&&!$('#dc-tw .dc-body').hidden){await typeHTML(body,d0.em.map(function(x){return '<p>'+x+'</p>'}).join(''),38);}
+      await wait(400);
+      cards.forEach(function(c,k){c.style.transition='';c.style.opacity='';c.style.transform='';c.classList.add('rise');c.style.animation='none'});
+      rl.classList.remove('pre');lis.forEach(function(l){l.style.opacity='';l.classList.remove('live')});
+      sync();running=false;btn.disabled=false;btn.style.opacity='';
+    })();}
+  var TS=[{v:'today',s:'#v-today .big',t:'Your morning, in one number',x:'Before you open the app, the AI has already written today’s follow-ups. This is how many are waiting for you.'},
+   {v:'today',s:'#dc-tw .ctas',t:'Read it, approve it, done',x:'Each draft has an email and a text, plus a note on how the AI wrote it. Approve and they go out at the scheduled time.'},
+   {v:'calls',s:'#upBtn',t:'Calls turn into customer records',x:'Upload a call and the AI listens, fills in the customer and starts the follow-up. This one is a concept.'},
+   {v:'profile',s:'#v-profile .ptabs',t:'Every quote and policy in one place',x:'Each quote gets its own tab. Upload a document and the AI reads it and tells quotes from sold policies. Also a concept.'},
+   {v:'profile',s:'#v-profile .hwb',t:'Every screen explains itself',x:'Click How this works on any tab to see what the AI is doing, and what is built versus a concept.'}],tourI=-1;
+  function tourPos(){if(tourI<0)return;var t=$(TS[tourI].s);if(!t)return;var r=t.getBoundingClientRect(),sp=$('#tspot'),cd=$('#tcard'),pd=8;
+    sp.style.top=(r.top-pd)+'px';sp.style.left=(r.left-pd)+'px';sp.style.width=(r.width+pd*2)+'px';sp.style.height=(r.height+pd*2)+'px';
+    var ch=cd.offsetHeight,cw=cd.offsetWidth,below=r.bottom+pd+14+ch<innerHeight,top=below?r.bottom+pd+14:Math.max(12,r.top-pd-14-ch);
+    cd.style.top=Math.min(top,innerHeight-ch-12)+'px';cd.style.left=Math.max(12,Math.min(r.left,innerWidth-cw-12))+'px';}
+  function tourGo(i){if(i<0)i=0;if(i===0&&tourI<0){ap={};sync();}if(i>=TS.length){tourEnd();return}tourI=i;var s=TS[i];$('#tourov').hidden=false;
+    if(s.v==='profile'){if($('#v-profile').hidden||pk!==0)openProfile(0);}else show(s.v);
+    if(s.v==='today'){var b=$('#dc-tw .dc-body');if(b)b.hidden=false;}
+    $('#tstep').textContent='Step '+(i+1)+' of '+TS.length;$('#tth').textContent=s.t;$('#ttx').textContent=s.x;
+    $('#tdots').innerHTML=TS.map(function(_,j){return '<i'+(j===i?' class="on"':'')+'></i>'}).join('');
+    $('[data-tp]').style.visibility=i?'visible':'hidden';$('[data-tn]').textContent=i===TS.length-1?'Done':'Next';
+    requestAnimationFrame(function(){var t=$(s.s);if(t)t.scrollIntoView({block:'center'});requestAnimationFrame(tourPos);});}
+  function tourEnd(){tourI=-1;$('#tourov').hidden=true;show('today');}
+  $('#tourBtn').addEventListener('click',function(){tourGo(0);});
+  $('#tourov').addEventListener('click',function(e){if(e.target.closest('[data-tn]'))tourGo(tourI+1);else if(e.target.closest('[data-tp]'))tourGo(tourI-1);else if(e.target.closest('[data-tx]'))tourEnd();});
+  window.addEventListener('resize',tourPos);window.addEventListener('scroll',tourPos,true);
+  document.addEventListener('keydown',function(e){if(tourI<0)return;if(e.key==='Escape')tourEnd();else if(e.key==='ArrowRight')tourGo(tourI+1);else if(e.key==='ArrowLeft')tourGo(tourI-1);});
+
   QU.addEventListener('click',function(e){
     var t=e.target.closest('[data-t]'),a=e.target.closest('[data-a]'),u=e.target.closest('[data-u]'),s=e.target.closest('[data-s]'),tab=e.target.closest('[data-tab]');
     if(t){var el=document.getElementById('dc-'+t.dataset.t),body=el.querySelector('.dc-body'),open=body.hidden;body.hidden=!open;t.setAttribute('aria-expanded',open);return;}
@@ -633,7 +818,9 @@ body.hw-seen .hwhint{display:none}
       root.querySelector('[data-e]').hidden=!isE;root.querySelector('[data-x]').hidden=isE;
       var d=D.filter(function(x){return x.id===id})[0];root.querySelector('[data-w]').textContent='Sends '+(isE?d.email:d.text);}
   });
-  document.getElementById('approveAll').addEventListener('click',function(){D.forEach(function(d){if(!ap[d.id])ap[d.id]='a'});sync();});
+  document.getElementById('approveAll').addEventListener('click',function(){var k=0;D.forEach(function(d){if(!ap[d.id]){ap[d.id]='a';fly(d.id,k++*230)}});sync();});
+  QU.addEventListener('click',function(e){var c=e.target.closest('[data-tone]');if(c)rewrite(c);});
+  document.getElementById('watch').addEventListener('click',runEngine);
   document.getElementById('reviewOne').addEventListener('click',function(){var first=D.filter(function(d){return !ap[d.id]})[0];if(!first)return;var el=document.getElementById('dc-'+first.id);el.querySelector('.dc-body').hidden=false;el.scrollIntoView({behavior:'smooth',block:'center'});});
   sync();
 
@@ -703,16 +890,29 @@ body.hw-seen .hwhint{display:none}
   var det=document.getElementById('cdet');
   det.addEventListener('change',function(e){if(e.target.id!=='qs')return;var d=document.getElementById('qd');if(d.dataset.touched)return;var s=sug(e.target.value);d.value=s.v;document.getElementById('qh').textContent=s.t;});
   det.addEventListener('input',function(e){if(e.target.id==='qd'){e.target.dataset.touched='1';document.getElementById('qh').textContent='Date set by you.';}});
-  var vt=null,vs=0;
+  var vt=null,vs=0,vctx=null,vstream=null,vraf=0,vana=null,vdata=null;
+  function vBars(n){var w=$('#vw');w.innerHTML=new Array(n+1).join('<i></i>');w.classList.add('live');return $$('i',w);}
+  function vLoop(bars){cancelAnimationFrame(vraf);(function f(){var t=performance.now()/1000;
+    if(vana){vana.getByteFrequencyData(vdata);bars.forEach(function(b,i){var v=vdata[Math.floor(i*vdata.length/bars.length/2)]/255;b.style.height=(4+v*26)+'px'});}
+    else bars.forEach(function(b,i){var v=Math.abs(Math.sin(t*3.1+i*.7))*Math.abs(Math.sin(t*1.3+i*.31));b.style.height=(4+v*24)+'px'});
+    vraf=requestAnimationFrame(f);})();}
+  function vStop(){cancelAnimationFrame(vraf);if(vstream){vstream.getTracks().forEach(function(t){t.stop()});vstream=null;}if(vctx){try{vctx.close()}catch(_){}vctx=null;}vana=null;}
   det.addEventListener('click',function(e){var v=e.target.closest('#vr');if(!v)return;
-    var lab=v.querySelector('span'),w=document.getElementById('vw'),h=document.getElementById('vh'),c=C[sel],fn=c.n.split(' ')[0];
-    if(!vt){vs=0;v.classList.add('rec');v.setAttribute('aria-pressed','true');w.hidden=false;h.hidden=true;lab.textContent='Stop · 0:00';
-      vt=setInterval(function(){vs++;lab.textContent='Stop · 0:'+('0'+vs).slice(-2)},1000);return;}
-    clearInterval(vt);vt=null;v.classList.remove('rec');v.setAttribute('aria-pressed','false');w.hidden=true;lab.textContent='Transcribing…';
-    setTimeout(function(){lab.textContent='Record again';
-      document.getElementById('qn').value='Spoke with '+fn+' this morning. Likes the numbers but wants to wait until after the holidays to decide, and asked whether a lower deductible would drop the price.';
-      var d=document.getElementById('qd');d.value='2027-01-05';d.dataset.touched='1';document.getElementById('qh').textContent='Set from your voice note: after the holidays.';
-      h.hidden=false;h.innerHTML='<b>What the engine heard</b><br>Wants to wait until after the holidays, so the next follow-up moves to Jan 5. Asked about a lower deductible, so the draft will lead with deductible options and keep the tone relaxed. Review the transcript above before saving.';},1100);
+    var lab=$('span',v),w=$('#vw'),h=$('#vh'),c=C[sel],fn=c.n.split(' ')[0];
+    if(!vt){vs=0;v.classList.add('rec');v.setAttribute('aria-pressed','true');w.hidden=false;lab.textContent='Stop · 0:00';
+      h.hidden=false;h.textContent='Listening. If you allow the microphone, the waveform follows your voice. Nothing is recorded or sent anywhere.';
+      vt=setInterval(function(){vs++;lab.textContent='Stop · 0:'+('0'+vs).slice(-2)},1000);
+      vana=null;vLoop(vBars(26));
+      try{navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){if(!vt){st.getTracks().forEach(function(t){t.stop()});return;}
+        vstream=st;var AC=window.AudioContext||window.webkitAudioContext;vctx=new AC();vana=vctx.createAnalyser();vana.fftSize=128;vctx.createMediaStreamSource(st).connect(vana);vdata=new Uint8Array(vana.frequencyBinCount);
+        h.textContent='Mic is on and drawing the waveform only. Nothing is recorded or sent.';}).catch(function(){h.textContent='Microphone not available here, so this is a simulated waveform.';});}catch(_){h.textContent='Microphone not available here, so this is a simulated waveform.';}
+      return;}
+    clearInterval(vt);vt=null;vStop();v.classList.remove('rec');v.setAttribute('aria-pressed','false');w.hidden=true;lab.textContent='Transcribing…';h.hidden=true;
+    wait(1000).then(function(){lab.textContent='Record again';
+      var plain='Spoke with '+fn+' this morning. Likes the numbers but wants to wait until after the holidays to decide, and asked whether a lower deductible would drop the price.';
+      return typeValue($('#qn'),plain,70);}).then(function(){
+      var d=$('#qd');d.value='2027-01-05';d.dataset.touched='1';$('#qh').textContent='Set from your voice note: after the holidays.';
+      h.hidden=false;h.innerHTML='<b>What the engine heard</b><br>Spoke with '+fn+' this morning. Likes the numbers but <mark>wants to wait until after the holidays</mark> to decide, and asked whether <mark>a lower deductible</mark> would drop the price.<div class="vflow">'+[['Timing','Next follow-up: Jan 5'],['Question','Draft leads with deductible options'],['Tone','Relaxed, no pressure']].map(function(r,j){var dl=(.3+j*.45).toFixed(2);return '<div class="ch2" style="animation-delay:'+dl+'s"><span class="k">'+r[0]+'</span><span class="ln2" style="animation-delay:'+dl+'s"></span><b>'+r[1]+'</b></div>'}).join('')+'</div><div style="margin-top:10px;font-size:12px;color:var(--text-3)">Review the transcript above before saving.</div>';});
   });
   det.addEventListener('click',function(e){var b=e.target.closest('#qu');if(!b)return;var f=document.getElementById('qf');f.hidden=!f.hidden;b.setAttribute('aria-expanded',!f.hidden);});
   det.addEventListener('submit',function(e){e.preventDefault();var c=C[sel],st=document.getElementById('qs').value,note=document.getElementById('qn').value.trim(),dt=document.getElementById('qd').value;
@@ -739,7 +939,21 @@ body.hw-seen .hwhint{display:none}
    {h:'Stalled',c:'var(--stamp)',cards:[['Priya Raman','Auto · Progressive','$163','Day 4','Needs documents'],['Daniel Brooks','Auto · Safeco','$237','Day 9','Price concern'],['Aisha Khan','Renters · Progressive','$18','Day 5','Waiting on money']]},
    {h:'Customers',c:'var(--ok)',cards:[['Sofia Delgado','Auto · Progressive','$168','12 days in'],['Tom Whitfield','Home · Travelers','$154','40 days in']]},
    {h:'Win back',c:'var(--brass)',cards:[['Lena Hoffman','Auto · Safeco','$217','Re-quote in 2d'],['Carlos Mendes','Auto · Nationwide','$250','Renewal Jan 20']]}];
-  document.getElementById('kan').innerHTML=K.map(function(c){return '<section class="col" aria-label="'+c.h+'"><header><h5><i style="background:'+c.c+'"></i>'+c.h+'</h5><span>'+c.cards.length+'</span></header>'+c.cards.map(function(k){return '<article class="kc">'+(k[4]?'<span class="why2'+(/price|money/i.test(k[4])?' r':'')+'">'+k[4]+'</span>':'')+'<b>'+k[0]+'</b><div class="sub">'+k[1]+'</div><div class="row2"><strong>'+k[2]+'<small style="font:400 11px var(--sans);color:var(--text-3)"> /mo</small></strong><span>'+k[3]+'</span></div></article>'}).join('')+'</section>'}).join('');
+  var NS=['AI drafts a check-in in 2 days','AI drafts a nudge tomorrow','AI queues the welcome message','AI drafts a re-quote in 90 days'];
+  function drawKan(stampName){var el=document.getElementById('kan'),first={};$$('.kc',el).forEach(function(k){first[k.dataset.n]=k.getBoundingClientRect();});
+    el.innerHTML=K.map(function(c,ci){return '<section class="col" data-col="'+ci+'" aria-label="'+c.h+'"><header><h5><i style="background:'+c.c+'"></i>'+c.h+'</h5><span>'+c.cards.length+'</span></header>'+c.cards.map(function(k){return '<article class="kc" draggable="true" data-n="'+k[0]+'" data-ci="'+ci+'">'+(k[4]?'<span class="why2'+(/price|money/i.test(k[4])?' r':'')+'">'+k[4]+'</span>':'')+'<b>'+k[0]+'</b><div class="sub">'+k[1]+'</div><div class="row2"><strong>'+k[2]+'<small style="font:400 11px var(--sans);color:var(--text-3)"> /mo</small></strong><span>'+k[3]+'</span></div><div class="nxt"><i class="ti ti-sparkles" aria-hidden="true"></i>'+NS[ci]+'</div><button class="mv" data-mv="'+k[0]+'">Move to '+K[(ci+1)%4].h+' →</button></article>'}).join('')+'</section>'}).join('');
+    if(!REDUCE)$$('.kc',el).forEach(function(k){var f=first[k.dataset.n];if(!f)return;var l=k.getBoundingClientRect(),dx=f.left-l.left,dy=f.top-l.top;if(dx||dy)k.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:480,easing:'cubic-bezier(.23,1,.32,1)'});});
+    if(stampName){var kc=$$('.kc',el).filter(function(k){return k.dataset.n===stampName})[0];if(kc){var st=document.createElement('div');st.className='bstamp';st.innerHTML='<b>BOUND</b>';kc.appendChild(st);setTimeout(function(){st.remove()},1700);}}}
+  function moveCard(n,to){var from=-1,card;K.forEach(function(c,ci){c.cards=c.cards.filter(function(k){if(k[0]===n){from=ci;card=k;return false}return true})});
+    if(from<0)return;if(to===from){K[from].cards.unshift(card);drawKan();return;}
+    card=card.slice(0,4);card[3]=to===2?'Just now':to===3?'Moved today':'Day 1';if(to===1)card[4]='Waiting on customer';K[to].cards.unshift(card);drawKan(to===2?n:null);}
+  drawKan();
+  (function(){var kan=document.getElementById('kan'),dragN=null;
+    kan.addEventListener('click',function(e){var b=e.target.closest('[data-mv]');if(!b)return;var ci=+b.closest('.kc').dataset.ci;moveCard(b.dataset.mv,(ci+1)%4);});
+    kan.addEventListener('dragstart',function(e){var k=e.target.closest('.kc');if(!k)return;dragN=k.dataset.n;k.classList.add('drag');try{e.dataTransfer.setData('text/plain',dragN);e.dataTransfer.effectAllowed='move'}catch(_){}});
+    kan.addEventListener('dragend',function(){dragN=null;$$('.kc.drag,.col.over',kan).forEach(function(x){x.classList.remove('drag','over')});});
+    kan.addEventListener('dragover',function(e){var c=e.target.closest('.col');if(!c||!dragN)return;e.preventDefault();$$('.col.over',kan).forEach(function(x){if(x!==c)x.classList.remove('over')});c.classList.add('over');});
+    kan.addEventListener('drop',function(e){var c=e.target.closest('.col');if(!c||!dragN)return;e.preventDefault();var n=dragN;dragN=null;moveCard(n,+c.dataset.col);});})();
 
   /* ---------- calls ---------- */
   var CALLS=[
@@ -758,7 +972,7 @@ body.hw-seen .hwhint{display:none}
     sum:['She has the declarations page and will send it Friday.','No need to chase her before then.'],
     info:[['Waiting on','Declarations page',0],['Expected','Fri, Dec 19',1]],
     status:'Quote · needs info',plan:[['Dec 19','Pause the missing-info reminders until she has had a chance to send it'],['Dec 22','Gentle nudge if nothing arrived']],btn:'Apply these changes',done:'Priya’s info reminders are paused until Friday.'}];
-  var shown=[1,2],csel=-1,applied={},qr={};
+  var shown=[1,2],csel=-1,applied={},qr={},ltok=0;
   var QP=[{k:'Under target',p:196,g:'$4 under',pl:'Text with the $196 number, asking if he wants to move forward',d:'Hi Daniel, it’s Alex. Good news: with a $1,000 deductible I got your auto premium down to $196 a month. Want me to get it started?'},
    {k:'Within reach',p:214,g:'$14 over (7%)',pl:'Text with the $214 number and options to close the gap: bundle or adjust coverage',d:'Hi Daniel, it’s Alex. With a $1,000 deductible I got your auto premium to $214 a month, about $14 over your target. I can also look at bundling or adjusting coverage to close the gap. Want to see those?'},
    {k:'Over target',p:236,g:'$36 over (18%)',pl:'Honest text that the price is still above target, offering to look again near his renewal',d:'Hi Daniel, it’s Alex. Even with a $1,000 deductible the best I could do was $236 a month, which is above your target. I don’t want to push. Want me to look again closer to your renewal?'}];
@@ -766,7 +980,7 @@ body.hw-seen .hwhint{display:none}
     if(q==null)return '<div class="blk"><div class="mini">Quote result · decides what gets written <span class="cb">Concept</span></div><div class="heard">Price target from the call: <b>under $200/mo</b>. The follow-up waits for the revised quote, so it never guesses a price.</div><div class="vrow" style="margin:10px 0 8px"><button class="btn btn-ink" data-q="0"><i class="ti ti-file-upload" aria-hidden="true"></i>Upload the revised quote</button></div><p class="sub" style="white-space:normal;margin-bottom:8px">Or try a sample result:</p>'+chips+'</div>';
     var x=QP[q];return '<div class="blk"><div class="mini">Quote result · read from the uploaded quote <span class="cb">Concept</span></div><div class="fields"><div class="fld n"><span>New premium</span><b>$'+x.p+'/mo</b></div><div class="fld n"><span>Deductible</span><b>$1,000</b></div><div class="fld"><span>Target</span><b>Under $200/mo</b></div><div class="fld n"><span>Gap to target</span><b>'+x.g+'</b></div></div><div style="margin:12px 0 10px">'+chips+'</div><div class="heard"><b>Path chosen: '+x.k+'</b><br>'+x.d+'</div></div>';}
   function drawList(){document.getElementById('clist').innerHTML=shown.map(function(k){var c=CALLS[k];return '<button class="cl" data-c="'+k+'" aria-pressed="'+(k===csel)+'"><span class="av" style="background:'+c.bg+'">'+c.i+'</span><span><b>'+c.n+'</b><span class="s">'+c.when+' · '+c.dur+'</span></span>'+(c.isNew&&!applied[k]?'<span class="pill p-w">Review</span>':'<span class="pill p-c">Done</span>')+'</button>'}).join('');}
-  function drawRes(k){var c=CALLS[k];csel=k;drawList();
+  function drawRes(k){ltok++;var c=CALLS[k];csel=k;drawList();
     document.getElementById('cres').innerHTML='<div class="rh"><div><div class="mini">'+(c.isNew?'New customer found':'Existing customer')+'</div><h4>'+c.n+'</h4><p class="sub" style="white-space:normal">'+c.when+' · '+c.dur+'</p></div><span class="pill '+(c.isNew?'p-q':'p-l')+'">'+c.status+'</span></div>'+
     '<div class="blk"><div class="mini">What happened</div><ul>'+c.sum.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul></div>'+
     '<div class="blk"><div class="mini">'+(c.isNew?'Customer record the engine filled in':'What changed on the record')+'</div><div class="fields">'+c.info.map(function(f){return '<div class="fld'+(f[2]?' n':'')+'"><span>'+f[0]+'</span><b>'+f[1]+'</b></div>'}).join('')+'</div></div>'+
@@ -774,20 +988,28 @@ body.hw-seen .hwhint{display:none}
     '<div class="blk"><div class="mini">Transcript · highlights are what it used</div><div class="tx">'+c.tx.map(function(t){return '<p><b>'+t[0]+'</b><span>'+t[1]+'</span></p>'}).join('')+'</div></div>'+
     '<div class="rbar">'+(applied[k]?'<span class="okmsg"><i class="ti ti-circle-check" aria-hidden="true"></i> '+c.done+'</span>':'<button class="btn btn-stamp" data-ap="'+k+'"><i class="ti ti-check" aria-hidden="true"></i>'+c.btn+'</button><span class="sub" style="white-space:normal">Nothing is saved or sent until you approve.</span>')+'</div>';}
   document.getElementById('clist').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b)drawRes(+b.dataset.c);});
-  document.getElementById('cres').addEventListener('click',function(e){var q=e.target.closest('[data-q]');if(q){qr[csel]=+q.dataset.q;drawRes(csel);return;}var b=e.target.closest('[data-ap]');if(!b)return;applied[+b.dataset.ap]=1;drawRes(+b.dataset.ap);});
+  document.getElementById('cres').addEventListener('click',function(e){var sk=e.target.closest('#lskip');if(sk){ltok++;if(shown.indexOf(0)<0)shown.unshift(0);drawRes(0);return;}var q=e.target.closest('[data-q]');if(q){qr[csel]=+q.dataset.q;drawRes(csel);return;}var b=e.target.closest('[data-ap]');if(!b)return;applied[+b.dataset.ap]=1;drawRes(+b.dataset.ap);});
   var PS=['Transcribing the call','Working out who is calling','Pulling out names, numbers and dates','Writing the follow-up plan'],pt=null;
+  function flyField(p,fi,f,k){var el=$('#lf'+fi);if(!el)return;var fill=function(){el.classList.remove('empty');el.classList.add('n','pop');$('b',el).textContent=f[1];};
+    if(REDUCE){fill();return;}var a=p.getBoundingClientRect(),b=el.getBoundingClientRect(),g=document.createElement('div');g.className='ghost';g.textContent=f[1];g.style.left=(a.left+40)+'px';g.style.top=(a.top+8)+'px';document.body.appendChild(g);
+    var dx=b.left+10-(a.left+40),dy=b.top+8-(a.top+8);
+    g.animate([{transform:'translate(0,0)',opacity:0},{opacity:1,offset:.15},{transform:'translate('+dx+'px,'+dy+'px)',opacity:1,offset:.85},{transform:'translate('+dx+'px,'+dy+'px)',opacity:0}],{duration:800,delay:k*140,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).onfinish=function(){g.remove();fill();};}
   document.getElementById('upBtn').addEventListener('click',function(){
-    if(pt||shown.indexOf(0)>-1){drawRes(0);return;}
-    var p=document.getElementById('proc'),n=0;p.hidden=false;
-    function paint(){p.innerHTML=PS.map(function(s,j){return '<div class="'+(j<n?'ok':j===n?'on':'')+'"><i class="ti '+(j<n?'ti-circle-check':j===n?'ti-loader-2':'ti-circle-dashed')+'" aria-hidden="true"></i>'+s+'</div>'}).join('');}
-    paint();pt=setInterval(function(){n++;if(n>=PS.length){clearInterval(pt);pt=null;p.hidden=true;shown.unshift(0);drawRes(0);return;}paint();},800);});
+    if(shown.indexOf(0)>-1){drawRes(0);return;}
+    var c=CALLS[0],tok=++ltok,fl=[[1],[0,3,4,5],[],[2,6,7],[]],bars='';csel=-1;drawList();
+    for(var i=0;i<46;i++)bars+='<i style="animation-delay:-'+Math.random().toFixed(2)+'s;animation-duration:'+(.7+Math.random()*.7).toFixed(2)+'s"></i>';
+    $('#cres').innerHTML='<div class="rh"><div><div class="mini">Listening · 6 min call</div><h4>New caller</h4></div><button class="btn btn-quiet" id="lskip">Skip to result</button></div><div class="listen"><div class="lw" aria-hidden="true">'+bars+'</div><div class="lcols"><div class="tx" id="ltx" aria-live="polite"></div><div><div class="mini">Customer record</div><div class="fields lf">'+c.info.map(function(f,j){return '<div class="fld empty" id="lf'+j+'"><span>'+f[0]+'</span><b>listening…</b></div>'}).join('')+'</div></div></div></div>';
+    (async function(){var ltx=$('#ltx');
+      for(var i=0;i<c.tx.length;i++){if(tok!==ltok)return;var t=c.tx[i],p=document.createElement('p');p.innerHTML='<b>'+t[0]+'</b><span>'+t[1]+'</span>';ltx.appendChild(p);ltx.scrollTop=ltx.scrollHeight;await wait(950);if(tok!==ltok)return;
+        fl[i].forEach(function(fi,k){flyField(p,fi,c.info[fi],k)});await wait(fl[i].length?1100:150);}
+      await wait(600);if(tok!==ltok)return;shown.unshift(0);drawRes(0);})();});
   var IG=[['Zoom Phone','Pulls each recorded call after it ends'],['RingCentral','Pulls each recorded call after it ends'],['Dialpad','Pulls each recorded call after it ends'],['Microsoft Teams','Pulls recorded meetings and calls']];
   document.getElementById('integ').innerHTML=IG.map(function(g,j){return '<div class="int"><div><b>'+g[0]+'</b><span>'+g[1]+'</span></div><button class="btn btn-quiet" data-i="'+j+'">Connect</button></div>'}).join('');
   document.getElementById('integ').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;var on=b.classList.toggle('btn-ok');b.classList.toggle('btn-quiet',!on);b.textContent=on?'Connected':'Connect';});
   drawList();
 
   /* ---------- customer profile ---------- */
-  var PROF={},pk=0,ptab='ov',pflash='',ptimer=null,QC=['Progressive','Travelers','Safeco','Nationwide'];
+  var PROF={},pk=0,ptab='ov',pflash='',pfresh='',ptimer=null,QC=['Progressive','Travelers','Safeco','Nationwide'];
   function vin(k,j){return ('3KPFL4A7'+k+'BC'+(100000+k*7919+j*104729)).slice(0,17);}
   function covFor(L){var o=[];
     if(L.indexOf('Auto')>-1)o=o.concat([['Bodily injury','$100k / $300k'],['Property damage','$100,000'],['Collision deductible','$500'],['Comprehensive deductible','$500'],['Uninsured motorist','$100k / $300k'],['Rental reimbursement','$40 / day']]);
@@ -818,9 +1040,9 @@ body.hw-seen .hwhint{display:none}
   function pill2(s){return '<span class="pill '+({Quoted:'p-q',Sold:'p-c',Lost:'p-l',Replaced:'p-l'}[s]||'p-q')+'">'+s+'</span>';}
   function vehs(P,idx){return '<div class="veh">'+idx.map(function(i){var t=P.items[i];return '<div class="vr"><i class="ti '+(t.car?'ti-car':'ti-home-2')+'" aria-hidden="true"></i><div><b>'+t.t+'</b><span>'+t.d+'</span></div><code>'+(t.car?'VIN ':'')+t.id+'</code></div>'}).join('')+'</div>';}
   function fld(a,b,n){return '<div class="fld'+(n?' n':'')+'"><span>'+a+'</span><b>'+b+'</b></div>';}
-  function polCard(P,o){return '<section class="panel"><div class="row-h"><div><h4>'+o.carrier+'</h4><p style="margin:0">'+o.lines.join(' + ')+' · '+o.no+'</p></div><div style="text-align:right">'+(o.external?'<span class="pill p-l">Other carrier</span>':'<span class="pill p-c">Active</span>')+'<div class="mo" style="margin-top:6px">$'+o.prem+'/mo</div></div></div><div class="fields" style="margin-bottom:14px">'+fld('Term',o.term)+fld('Effective',o.eff)+fld('Renews',o.renew)+fld(o.from?'Sold from':'Source',o.from||'Customer provided')+'</div>'+vehs(P,o.items)+'</section>';}
+  function polCard(P,o){return '<section class="panel'+(o.from&&o.from===pfresh?' fresh':'')+'"><div class="row-h"><div><h4>'+o.carrier+'</h4><p style="margin:0">'+o.lines.join(' + ')+' · '+o.no+'</p></div><div style="text-align:right">'+(o.external?'<span class="pill p-l">Other carrier</span>':'<span class="pill p-c">Active</span>')+'<div class="mo" style="margin-top:6px">$'+o.prem+'/mo</div></div></div><div class="fields" style="margin-bottom:14px">'+fld('Term',o.term)+fld('Effective',o.eff)+fld('Renews',o.renew)+fld(o.from?'Sold from':'Source',o.from||'Customer provided')+'</div>'+vehs(P,o.items)+'</section>';}
   function qSum(P,q){return '<section class="panel"><div class="row-h"><div><div class="mini">Most recent quote</div><h4>'+q.id+' · '+q.carrier+'</h4><p style="margin:0">'+q.date+' · '+q.lines.join(' + ')+' · '+q.term+'</p></div>'+pill2(q.status)+'</div><div class="big2">$'+q.prem+'<small> / month</small></div><div style="margin:14px 0">'+vehs(P,q.items)+'</div><button class="btn btn-quiet" data-t="q'+q.id+'">Open quote tab</button></section>';}
-  function qTab(P,q){var up=q.src.indexOf('Uploaded')===0,n=q.term==='12 months'?12:6,h='<section class="panel"><div class="row-h"><div><div class="mini">Quote '+q.id+'</div><h4 style="font-size:26px">'+q.carrier+'</h4><div class="src"><i class="ti '+(up?'ti-file-text':'ti-pencil')+'" aria-hidden="true"></i>'+q.src+(up?' · fields read by the engine':'')+'</div></div><div style="text-align:right">'+pill2(q.status)+'<div class="big2" style="margin-top:8px">$'+q.prem+'<small> / mo</small></div></div></div>';
+  function qTab(P,q){var up=q.src.indexOf('Uploaded')===0,n=q.term==='12 months'?12:6,h='<section class="panel'+(q.id===pfresh?' fresh':'')+'"><div class="row-h"><div><div class="mini">Quote '+q.id+'</div><h4 style="font-size:26px">'+q.carrier+'</h4><div class="src"><i class="ti '+(up?'ti-file-text':'ti-pencil')+'" aria-hidden="true"></i>'+q.src+(up?' · fields read by the engine':'')+'</div></div><div style="text-align:right">'+pill2(q.status)+'<div class="big2" style="margin-top:8px">$'+q.prem+'<small> / mo</small></div></div></div>';
     h+='<div class="fields">'+fld('Quote date',q.date)+fld('Term',q.term)+fld('Lines',q.lines.join(' + '))+fld('Term total','$'+(q.prem*n).toLocaleString())+'</div>';
     if(q.parts)h+='<div class="blk"><div class="mini">Premium by line</div><div class="parts">'+q.parts.map(function(x){return '<div><span>'+x[0]+'</span><b>$'+x[1]+' / mo</b></div>'}).join('')+'</div></div>';
     h+='<div class="blk"><div class="mini">What is covered</div>'+vehs(P,q.items)+'</div><div class="blk"><div class="mini">Coverages</div><div class="fields">'+covFor(q.lines).map(function(x){return fld(x[0],x[1])}).join('')+'</div></div>';
@@ -834,11 +1056,44 @@ body.hw-seen .hwhint{display:none}
     h+='<div class="ptabs" role="tablist" aria-label="Customer sections">'+tabs.map(function(t){return '<button class="ptab'+(t[2]==='add'?' add':'')+'" role="tab" aria-selected="'+(t[0]===ptab)+'" data-t="'+t[0]+'">'+(t[2]==='s'||t[2]==='l'||(t[0].charAt(0)==='q'&&t[2]===''&&t[0]!=='ov')?'<i class="d '+t[2]+'"></i>':'')+t[1]+'</button>'}).join('')+'</div>';
     if(pflash){h+='<div class="heard" style="margin-bottom:18px">'+pflash+'</div>';pflash='';}
     h+='<div role="tabpanel">';
-    if(ptab==='ov'){h+='<div class="pgrid"><div class="stack">'+qSum(P,cur)+(P.policies.length?P.policies.map(function(o){return polCard(P,o)}).join(''):'<section class="panel pempty"><b>No policies yet</b>When a quote sells it shows up here with its vehicles and VINs.</section>')+'</div><div class="stack"><section class="panel"><h4>Next step</h4><p style="margin-bottom:6px">'+c.nx+'</p><div class="mini" style="margin-top:12px">Notes</div><div class="note" style="background:var(--paper);border-radius:10px;padding:12px 14px;font:400 15px/1.55 var(--serif);color:#2b3348">'+c.note+'</div></section><section class="panel"><h4>Recent activity</h4><ul class="tl" style="margin-top:10px">'+c.ev.map(function(e){return '<li><b>'+e[0]+'</b><span>'+e[1]+'</span></li>'}).join('')+'</ul></section></div></div>';}
+    if(ptab==='ov'){h+='<div class="pgrid"><div class="stack">'+qSum(P,cur)+cadPanel(c)+(P.policies.length?P.policies.map(function(o){return polCard(P,o)}).join(''):'<section class="panel pempty"><b>No policies yet</b>When a quote sells it shows up here with its vehicles and VINs.</section>')+'</div><div class="stack"><section class="panel"><h4>Next step</h4><p style="margin-bottom:6px">'+c.nx+'</p><div class="mini" style="margin-top:12px">Notes</div><div class="note" style="background:var(--paper);border-radius:10px;padding:12px 14px;font:400 15px/1.55 var(--serif);color:#2b3348">'+c.note+'</div></section><section class="panel"><h4>Recent activity</h4><ul class="tl" style="margin-top:10px">'+c.ev.map(function(e){return '<li><b>'+e[0]+'</b><span>'+e[1]+'</span></li>'}).join('')+'</ul></section></div></div>';}
     else if(ptab==='po'){h+=P.policies.length?'<div class="stack" style="margin-bottom:60px">'+P.policies.map(function(o){return polCard(P,o)}).join('')+'</div>':'<section class="panel pempty" style="margin-bottom:60px"><b>No policies yet</b>When a quote sells it shows up here with its vehicles and VINs.</section>';}
     else if(ptab==='add'){h+=addTab(c);}
     else{var q=P.quotes.filter(function(x){return 'q'+x.id===ptab})[0];h+='<div style="margin-bottom:60px">'+qTab(P,q)+'</div>';}
-    document.getElementById('pbody').innerHTML=h+'</div>';}
+    document.getElementById('pbody').innerHTML=h+'</div>';cadStop();if(ptab==='ov')cadUpdate(0);pfresh='';}
+  var CADT={q:[[0,'Quote sent','Thanks for talking with me today. Your quote is attached, and I am happy to walk through it.','Hi {n}, your quote is in your email. Questions? Text me.'],[2,'First check-in','Checking that the quote reached you and answering anything that came up.','Hi {n}, any questions on the quote?'],[7,'Second touch','Following up before the quote window closes, in case it is still on your mind.','Hi {n}, still comparing? Happy to help.'],[14,'Final touch','One last note from me on this quote. If now is not the time, no problem.','Hi {n}, last check-in on your quote. I am here when you are ready.']],
+   w:[[0,'Marked stalled','Noting where things were left so the next message fits the reason it stalled.','No text yet. The first message goes out in 4 days.'],[4,'Gentle nudge','A short note that picks up the reason it stalled, with an easy next step.','Hi {n}, whenever you are ready, I can pick this back up.'],[11,'Final price touch','One last offer to rerun the numbers before I close the quote.','Hi {n}, want me to try the numbers one more time?']],
+   c:[[0,'Policy bound','A welcome message with what happens next.','Hi {n}, welcome! Text me with any questions.'],[10,'Check-in','Checking that your documents and billing look right.','Hi {n}, everything look right on your policy?'],[30,'Referral ask','Thanks for being a customer. If a friend needs coverage, I would love to help.','Hi {n}, if a friend needs insurance, I would be glad to help them too.'],[150,'Renewal reshop','Your renewal is coming up. I am shopping it so you get a fair price.','Hi {n}, your renewal is coming up. I am checking rates for you.']],
+   l:[[0,'Marked lost','Closing the loop politely and keeping the door open.','Hi {n}, thanks for talking with me. I am here if things change.'],[90,'Reactivation','It has been a while. Want me to take a fresh look at your rates?','Hi {n}, want me to look at your rates again?'],[180,'Second reactivation','Rates move around. I can rerun your quote in a few minutes.','Hi {n}, rates change. Want a fresh quote?']]};
+  var cadT=null;
+  function cadTouches(){var c=C[pk];return CADT[c.g]||CADT.q;}
+  function cadPanel(c){var T=CADT[c.g]||CADT.q,max=T[T.length-1][0];
+    return '<section class="panel" id="cadp"><div class="row-h"><div><h4>Follow-up cadence</h4><p style="margin:0">Drag through time to see what the AI writes at each step.</p></div><button class="btn btn-quiet" data-cplay><i class="ti ti-player-play" aria-hidden="true"></i><span>Play</span></button></div><div class="cad"><div class="trk"></div><div class="fill" id="cadf"></div>'+T.map(function(t){var pc=(t[0]/max*100).toFixed(1);return '<span class="nd" data-d="'+t[0]+'" style="left:'+pc+'%"></span><span class="dl" style="left:'+pc+'%">Day '+t[0]+'</span>'}).join('')+'</div><input type="range" class="cadr" id="cadr" min="0" max="'+max+'" value="0" aria-label="Days since the last interaction"><div class="cprev" id="cprev" aria-live="polite"></div></section>';}
+  function cadUpdate(day){var T=cadTouches(),max=T[T.length-1][0],cur=0,n=C[pk].n.split(' ')[0];T.forEach(function(t,i){if(t[0]<=day)cur=i});
+    var f=$('#cadf');if(!f)return;f.style.transform='scaleX('+(day/max)+')';
+    $$('#cadp .nd').forEach(function(nd,i){nd.classList.toggle('on',i<=cur);nd.classList.toggle('cur',i===cur)});
+    var t=T[cur],nx=T[cur+1];
+    $('#cprev').innerHTML='<div><b>Day '+day+' · '+t[1]+'</b> <span class="bd ai">AI</span></div><div><b>Email</b> · '+t[2]+'</div><div><b>Text</b> · '+t[3].replace('{n}',n)+'</div><div style="font-size:12px;color:var(--text-3)">'+(nx?'Next touch in '+(nx[0]-day)+' day'+(nx[0]-day===1?'':'s')+': '+nx[1]+'. The AI writes it the morning it is due.':'Last touch in this cadence.')+'</div>';
+    var r=$('#cadr');if(r&&+r.value!==day)r.value=day;}
+  function cadStop(){clearInterval(cadT);cadT=null;}
+  document.getElementById('pbody').addEventListener('input',function(e){if(e.target.id==='cadr'){cadStop();var b=$('[data-cplay]');if(b){b.querySelector('span').textContent='Play';b.querySelector('i').className='ti ti-player-play';}cadUpdate(+e.target.value);}});
+  document.getElementById('pbody').addEventListener('click',function(e){var b=e.target.closest('[data-cplay]');if(!b)return;
+    if(cadT){cadStop();b.querySelector('span').textContent='Play';b.querySelector('i').className='ti ti-player-play';return;}
+    var T=cadTouches(),max=T[T.length-1][0],r=$('#cadr'),d=+r.value>=max?0:+r.value;b.querySelector('span').textContent='Pause';b.querySelector('i').className='ti ti-player-pause';
+    if(REDUCE){cadUpdate(max);b.querySelector('span').textContent='Play';b.querySelector('i').className='ti ti-player-play';return;}
+    cadT=setInterval(function(){d+=max/90;if(d>=max){d=max;cadStop();b.querySelector('span').textContent='Play';b.querySelector('i').className='ti ti-player-play';}cadUpdate(Math.round(d));},60);});
+  function readDoc(kind){var c=C[pk],P=mk(pk),sold=kind==='sold',pr=$('#pproc'),L=c.lines.split(' + '),
+    q={id:'Q-'+(2500+pk*13+P.quotes.length),date:'Dec 18',carrier:sold?c.car:QC[(QC.indexOf(c.car)+2)%4],prem:sold?c.mo:Math.max(12,Math.round(c.mo*0.93)),term:L.indexOf('Home')>-1?'12 months':'6 months',status:'Quoted',src:'Uploaded PDF · '+(sold?'Signed_Policy_1218.pdf':'Quote_1218.pdf'),lines:L,items:P.items.map(function(_,i){return i})},
+    fs=sold?[['Carrier',q.carrier],['Premium','$'+q.prem+' / mo'],['Policy no.','POL-'+(50000+pk*37+P.policies.length)],['Effective','Dec 18']]:[['Carrier',q.carrier],['Premium','$'+q.prem+' / mo'],['Term',q.term],['Policy no.','none yet']];
+    pr.hidden=false;ptimer=1;
+    pr.innerHTML='<div class="doc" id="pdoc"><div class="scanl"></div><div class="mini" style="margin:0 0 4px">'+q.src.replace('Uploaded PDF · ','')+'</div><span class="ln" style="width:62%"></span><span class="df">'+fs[0][0]+'</span><span class="ln" style="width:88%"></span><span class="df">'+fs[1][0]+'</span><span class="df">'+fs[2][0]+'</span><span class="ln" style="width:76%"></span><span class="df">'+fs[3][0]+'</span><span class="ln" style="width:48%"></span></div><div class="dlist" id="dlist"></div>';
+    (async function(){var dfs=$$('#pdoc .df'),dl=$('#dlist');
+      for(var i=0;i<fs.length;i++){await wait(560);if(!$('#pdoc')){ptimer=null;return;}dfs[i].classList.add('hit');var d=document.createElement('div');d.innerHTML='<span>'+fs[i][0]+'</span><b>'+fs[i][1]+'</b>';dl.appendChild(d);}
+      await wait(700);if(!$('#pdoc')){ptimer=null;return;}
+      if(sold){var st=document.createElement('div');st.className='sstamp';st.textContent='SOLD';$('#pdoc').appendChild(st);await wait(1150);}
+      ptimer=null;pfresh=q.id;
+      if(sold){P.quotes.unshift(q);sell(q,'<b>Recognized as a sold policy.</b> It has a policy number and an effective date, so the engine added it to Policies, marked the quote sold, and queued the welcome follow-up. 14 fields read.');}
+      else newQuote(q,'<b>Recognized as a quote.</b> It has no policy number yet, so it became a new tab. 14 fields read. Check them against the document before you send anything.');drawCust();})();}
   function openProfile(k){pk=k;ptab='ov';pflash='';drawProf();try{history.replaceState(null,'','#profile')}catch(e){}show('profile');}
   function fq(id){return mk(pk).quotes.filter(function(q){return q.id===id})[0];}
   function sell(q,msg){var c=C[pk],P=mk(pk);q.status='Sold';
@@ -852,12 +1107,7 @@ body.hw-seen .hwhint{display:none}
     if(s){sell(fq(s.dataset.sold));return;}
     if(l){var q=fq(l.dataset.lost);q.status='Lost';pflash='<b>Marked lost.</b> The win-back cadence will pick this customer up later.';drawProf();return;}
     if(r){fq(r.dataset.reopen).status='Quoted';drawProf();return;}
-    if(u&&!ptimer){var kind=u.dataset.up,c=C[pk],P=mk(pk),sold=kind==='sold',pr=document.getElementById('pproc'),n=0,ST2=['Reading the document','Telling a quote from a sold policy','Filling in the fields'];
-      pr.hidden=false;function paint(){pr.innerHTML=ST2.map(function(x,j){return '<div class="'+(j<n?'ok':j===n?'on':'')+'"><i class="ti '+(j<n?'ti-circle-check':j===n?'ti-loader-2':'ti-circle-dashed')+'" aria-hidden="true"></i>'+x+'</div>'}).join('');}
-      paint();ptimer=setInterval(function(){n++;if(n<ST2.length){paint();return;}clearInterval(ptimer);ptimer=null;
-        var L=c.lines.split(' + '),q={id:'Q-'+(2500+pk*13+P.quotes.length),date:'Dec 18',carrier:sold?c.car:QC[(QC.indexOf(c.car)+2)%4],prem:sold?c.mo:Math.max(12,Math.round(c.mo*0.93)),term:L.indexOf('Home')>-1?'12 months':'6 months',status:'Quoted',src:'Uploaded PDF · '+(sold?'Signed_Policy_1218.pdf':'Quote_1218.pdf'),lines:L,items:P.items.map(function(_,i){return i})};
-        if(sold){P.quotes.unshift(q);sell(q,'<b>Recognized as a sold policy.</b> It has a policy number and an effective date, so the engine added it to Policies, marked the quote sold, and queued the welcome follow-up. 14 fields read.');}
-        else newQuote(q,'<b>Recognized as a quote.</b> It has no policy number yet, so it became a new tab. 14 fields read. Check them against the document before you send anything.');drawCust();},750);}
+    if(u&&!ptimer){readDoc(u.dataset.up);return;}
   });
   document.getElementById('pbody').addEventListener('submit',function(e){e.preventDefault();var c=C[pk],P=mk(pk),L=c.lines.split(' + ');
     newQuote({id:'Q-'+(2500+pk*13+P.quotes.length),date:'Dec 18',carrier:document.getElementById('cqc').value,prem:+document.getElementById('cqp').value,term:document.getElementById('cqt').value,status:'Quoted',src:'Created in Cadence',lines:L,items:P.items.map(function(_,i){return i})},'<b>Quote created.</b> It has its own tab. Mark it sold when the customer says yes.');});
@@ -915,7 +1165,7 @@ body.hw-seen .hwhint{display:none}
 
   /* ---------- nav ---------- */
   var NV=document.querySelectorAll('nav button'),VS=['today','customers','profile','calls','renewals','pipeline'];
-  function show(v){closeHW();if(VS.indexOf(v)<0)v='today';VS.forEach(function(n){document.getElementById('v-'+n).hidden=n!==v});NV.forEach(function(b){if(b.dataset.view===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(v==='profile')NV[1].setAttribute('aria-current','page');window.scrollTo(0,0);}
+  function show(v){closeHW();if(VS.indexOf(v)<0)v='today';VS.forEach(function(n){document.getElementById('v-'+n).hidden=n!==v});NV.forEach(function(b){if(b.dataset.view===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});animateIn(v);if(v==='profile')NV[1].setAttribute('aria-current','page');window.scrollTo(0,0);}
   NV.forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.view;try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}show(v)})});
   window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
   show(location.hash.slice(1)||'today');
