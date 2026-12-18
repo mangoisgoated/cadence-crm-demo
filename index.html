@@ -361,11 +361,21 @@ button.tr:focus-visible{outline:2px solid var(--stamp);outline-offset:-2px}
 .cb{display:inline-block;font:600 9.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:4px;background:#fff3cf;color:#7a5a12;box-shadow:inset 0 0 0 1px var(--brass);vertical-align:middle;margin-left:6px;white-space:nowrap}
 nav .cb{margin-left:4px;font-size:8.5px;padding:2px 5px}
 .btn .cb{background:rgba(255,255,255,.22);color:#fff;box-shadow:none}
-.hwrow{position:relative;display:flex;justify-content:flex-end;margin:0 0 12px}
+.hwrow{position:relative;display:flex;justify-content:flex-end;flex-wrap:wrap;row-gap:6px;margin:0 0 12px}
 .hwb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 12px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;font-size:13.5px;box-shadow:0 6px 16px -8px rgba(20,33,58,.6);transition:transform .12s var(--ease),background .16s}
 .hwb:hover{background:var(--ink-2)}.hwb:active{transform:scale(.97)}
 .hwb:focus-visible,.hwx:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.hwb{position:relative}
 .hwb i{color:#ffb4a3}
+.hwb::after{content:"";position:absolute;inset:0;border-radius:999px;box-shadow:0 0 0 2px var(--stamp);opacity:0;pointer-events:none;animation:ring 2.2s var(--ease) infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.28,1.7);opacity:0}}
+.hwb i{animation:twinkle 2.2s ease-in-out infinite}
+@keyframes twinkle{0%,60%,100%{transform:none}30%{transform:rotate(18deg) scale(1.25)}}
+.hwhint{align-self:center;margin-right:12px;font:italic 500 14px var(--serif);color:var(--stamp);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+body.hw-seen .hwb::after,body.hw-seen .hwb i,body.hw-seen .hwhint{animation:none}
+body.hw-seen .hwhint{display:none}
+@media (prefers-reduced-motion:reduce){.hwb::after,.hwb i,.hwhint{animation:none!important}.hwb::after{opacity:.55}}
 .hwp{position:absolute;top:calc(100% + 12px);right:0;z-index:40;width:min(540px,calc(100vw - 32px));background:var(--card);border-radius:20px;box-shadow:0 0 0 1px rgba(20,33,58,.09),0 28px 64px -18px rgba(20,33,58,.4);animation:pop .18s var(--ease) both;transform-origin:calc(100% - 40px) 0}
 .hwp[hidden]{display:none}
 .hwp::before{content:"";position:absolute;top:-7px;right:36px;width:14px;height:14px;background:var(--card);transform:rotate(45deg);box-shadow:-1px -1px 0 rgba(20,33,58,.09)}
@@ -893,11 +903,12 @@ nav .cb{margin-left:4px;font-size:8.5px;padding:2px 5px}
     ["Why it is stalled","Labels like needs documents, price concern and waiting on money come from the last interaction. Each one has its own cadence and wording.","built",1],
     ["Totals","Bound, quoted and renewing premium per month, added up from the cards.","",0]]}
   };
-  function hwHTML(k){var d=HW[k];return '<div class="hwrow"><button class="hwb" aria-expanded="false" aria-controls="hw-'+k+'" data-hw="'+k+'"><i class="ti ti-sparkles" aria-hidden="true"></i>How this works</button><div class="hwp" id="hw-'+k+'" role="region" aria-label="How this works" hidden><div class="hwi"><button class="hwx" data-hwx="'+k+'" aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button><h3>'+d.t+'</h3><p class="lead">'+d.l+'</p><ul class="hwl">'+d.i.map(function(x){return '<li><b>'+x[0]+(x[2]?' <span class="bd '+x[2]+'">'+(x[2]==='built'?'Built':'Concept')+'</span>':'')+(x[3]?' <span class="bd ai">AI</span>':'')+'</b><p>'+x[1]+'</p></li>'}).join('')+'</ul><div class="hwn"><b>Concept demo.</b> <span class="bd concept">Concept</span> items are theoretical: they were designed as part of the implementation plan but are not built yet. <span class="bd built">Built</span> items are in the original CRM. The data here is made up.</div></div></div></div>';}
+  function hwHTML(k){var d=HW[k];return '<div class="hwrow"><span class="hwhint" aria-hidden="true">Start here, click for the explanation →</span><button class="hwb" aria-expanded="false" aria-controls="hw-'+k+'" data-hw="'+k+'"><i class="ti ti-sparkles" aria-hidden="true"></i>How this works</button><div class="hwp" id="hw-'+k+'" role="region" aria-label="How this works" hidden><div class="hwi"><button class="hwx" data-hwx="'+k+'" aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button><h3>'+d.t+'</h3><p class="lead">'+d.l+'</p><ul class="hwl">'+d.i.map(function(x){return '<li><b>'+x[0]+(x[2]?' <span class="bd '+x[2]+'">'+(x[2]==='built'?'Built':'Concept')+'</span>':'')+(x[3]?' <span class="bd ai">AI</span>':'')+'</b><p>'+x[1]+'</p></li>'}).join('')+'</ul><div class="hwn"><b>Concept demo.</b> <span class="bd concept">Concept</span> items are theoretical: they were designed as part of the implementation plan but are not built yet. <span class="bd built">Built</span> items are in the original CRM. The data here is made up.</div></div></div></div>';}
   Object.keys(HW).forEach(function(k){document.getElementById('v-'+k).insertAdjacentHTML('afterbegin',hwHTML(k));});
+  try{if(sessionStorage.getItem('hwSeen'))document.body.classList.add('hw-seen')}catch(_){}
   function closeHW(){document.querySelectorAll('.hwp').forEach(function(p){p.hidden=true});document.querySelectorAll('.hwb').forEach(function(b){b.setAttribute('aria-expanded','false')});}
   document.addEventListener('click',function(e){var b=e.target.closest('[data-hw]'),x=e.target.closest('[data-hwx]');
-    if(b){var p=document.getElementById('hw-'+b.dataset.hw),open=p.hidden;closeHW();p.hidden=!open;b.setAttribute('aria-expanded',open);if(open)p.scrollIntoView({block:'nearest',behavior:'smooth'});return;}
+    if(b){document.body.classList.add('hw-seen');try{sessionStorage.setItem('hwSeen','1')}catch(_){}var p=document.getElementById('hw-'+b.dataset.hw),open=p.hidden;closeHW();p.hidden=!open;b.setAttribute('aria-expanded',open);if(open)p.scrollIntoView({block:'nearest',behavior:'smooth'});return;}
     if(x){closeHW();var bb=document.querySelector('[data-hw="'+x.dataset.hwx+'"]');if(bb)bb.focus();return;}
     if(!e.target.closest('.hwp'))closeHW();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeHW();});
