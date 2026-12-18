@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence CRM – Redesign Mockup</title>
+<meta name="claude:search" content="A redesign mockup of an insurance agency follow-up CRM where an AI prepares the day's follow-up emails and texts and the agent only approves them. Warm paper-and-ink screens: a morning approval queue with email and text drafts, customers, renewals, pipeline and carrier counts. Also known as an automated sales follow-up or drip approval dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --paper:#f4efe4; --paper-2:#ece5d6; --card:#fffdf8; --ink:#14213a; --ink-2:#2a3957;
+  --text:#1b2438; --text-2:#5b6479; --text-3:#8a90a0; --line:rgba(20,33,58,.09); --line-2:rgba(20,33,58,.16);
+  --stamp:#d8452a; --stamp-soft:#fbe6df; --brass:#b88a2e; --ok:#2f7a5b; --ok-soft:#e1f0e8;
+  --r-sm:8px; --r-md:14px; --r-lg:22px;
+  --lift:0 0 0 1px rgba(20,33,58,.06),0 1px 2px rgba(20,33,58,.05),0 8px 24px -8px rgba(20,33,58,.10);
+  --serif:'Fraunces',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--text);font:400 15px/1.5 var(--sans);min-height:100vh;
+  background-image:radial-gradient(rgba(20,33,58,.045) 1px,transparent 1px);background-size:22px 22px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+.rail{display:flex;align-items:center;gap:20px;padding:18px 0}
+.brand{white-space:nowrap;font:italic 500 24px/1 var(--serif);letter-spacing:-.02em;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.brand .suffix{font:600 11px/1 var(--sans);font-style:normal;letter-spacing:.12em;color:var(--text-3);border-left:1px solid var(--line-2);padding-left:10px;margin-left:2px}
+.seal{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 15px var(--serif);font-style:normal}
+nav{display:flex;gap:4px;background:rgba(20,33,58,.06);padding:4px;border-radius:999px}
+nav button{padding:7px 16px;border-radius:999px;font-weight:500;color:var(--text-2);transition:background .16s var(--ease),color .16s}
+nav button:hover{color:var(--ink)}
+nav button[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(20,33,58,.12)}
+.rail-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:8px 14px;box-shadow:0 0 0 1px var(--line);color:var(--text-3);min-width:150px;max-width:220px}
+.search input{border:0;outline:0;background:none;font:inherit;color:var(--text);width:100%}
+.tag{font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--brass);border:1px solid var(--brass);padding:5px 8px;border-radius:6px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-weight:600;font-size:13px;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+
+.hero{background:var(--ink);color:var(--paper);border-radius:var(--r-lg);padding:36px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;position:relative;overflow:hidden;box-shadow:0 24px 48px -24px rgba(20,33,58,.55)}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(244,239,228,.07);box-shadow:0 0 0 40px rgba(244,239,228,.025),0 0 0 80px rgba(244,239,228,.02);pointer-events:none}
+.eyebrow{font:500 13px var(--sans);color:rgba(244,239,228,.62);letter-spacing:.02em;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.eyebrow i{color:#9fe0c0}
+.big{display:flex;align-items:flex-end;gap:18px;margin:6px 0 4px}
+.big b{font:500 150px/.82 var(--serif);letter-spacing:-.05em;font-variation-settings:"opsz" 144;font-variant-numeric:tabular-nums;min-width:.55em}
+.big span{font:italic 400 24px/1.15 var(--serif);color:rgba(244,239,228,.85);padding-bottom:8px;max-width:11ch}
+.break{display:flex;gap:22px;margin:20px 0 22px;flex-wrap:wrap}
+.break div{font-size:13px;color:rgba(244,239,228,.6)}
+.break b{display:block;font:500 22px/1.1 var(--serif);color:var(--paper);font-variant-numeric:tabular-nums}
+.break .hot b{color:#ff8a70}
+.prog{height:6px;border-radius:3px;background:rgba(244,239,228,.14);overflow:hidden;margin:0 0 8px;max-width:380px}
+.prog i{display:block;height:100%;width:0;background:#9fe0c0;border-radius:3px;transition:width .5s var(--ease)}
+.proglab{font-size:12.5px;color:rgba(244,239,228,.62);margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;transition:transform .12s var(--ease),background .16s,box-shadow .16s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,nav button:focus-visible,.chip:focus-visible,.row:focus-visible,.tab:focus-visible,.seg button:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.btn-stamp{background:var(--stamp);color:#fff;box-shadow:0 6px 16px -6px rgba(216,69,42,.7)}
+.btn-stamp:hover{background:#c43b22}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--ink-2)}
+.btn-quiet{background:rgba(20,33,58,.06);color:var(--ink)}
+.btn-quiet:hover{background:rgba(20,33,58,.1)}
+.btn-ghost-l{color:rgba(244,239,228,.75);padding-left:6px}
+.btn-ghost-l:hover{color:#fff}
+.btn-ok{background:var(--ok-soft);color:#1f5c43}
+
+.strip-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.strip-h h2{font:500 15px var(--sans);color:rgba(244,239,228,.8)}
+.strip-h span{font-size:12px;color:rgba(244,239,228,.5)}
+.strip{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;align-items:end;height:178px;position:relative;z-index:1}
+.day{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%}
+.bar{width:100%;border-radius:6px;background:rgba(244,239,228,.2);transition:background .16s}
+.day:hover .bar{background:rgba(244,239,228,.38)}
+.day.late .bar{background:rgba(255,138,112,.55)}
+.day.today .bar{background:var(--stamp)}
+.lab{font-size:11px;color:rgba(244,239,228,.5);text-align:center;line-height:1.2}
+.lab b{display:block;font:500 13px var(--serif);color:rgba(244,239,228,.85)}
+.day.today .lab{color:#ffb4a3}.day.today .lab b{color:#fff}
+.val{font:600 12px var(--sans);color:rgba(244,239,228,.85)}
+.today-flag{position:absolute;top:-4px;font:600 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--stamp);padding:3px 7px;border-radius:5px;transform:rotate(-4deg)}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:28px;margin:30px 0 60px}
+h3.sec{font:500 26px/1.1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.sec-sub{font-size:13.5px;color:var(--text-2);margin-top:4px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500;color:var(--text-2);box-shadow:0 0 0 1px var(--line-2);transition:all .16s var(--ease)}
+.chip:hover{color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:none}
+.chip i{font-style:normal;opacity:.6;margin-left:4px}
+
+.queue{display:flex;flex-direction:column;gap:12px}
+.dc{background:var(--card);border-radius:var(--r-md);box-shadow:var(--lift);overflow:hidden;transition:box-shadow .2s,transform .2s var(--ease)}
+.dc-top{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;width:100%;text-align:left}
+button.dc-top:hover{background:rgba(20,33,58,.025)}
+.av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:500 17px var(--serif);background:var(--paper-2);color:var(--ink)}
+.who{min-width:0}
+.who b{display:block;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{display:block;font-size:13px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:flex;align-items:center;gap:12px}
+.ch{display:flex;gap:4px;color:var(--text-3);font-size:17px}
+.dots{display:flex;gap:4px;align-items:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line-2)}
+.dots i.on{background:var(--ink)}
+.stamp{font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);white-space:nowrap}
+.stamp.late{color:var(--stamp);background:var(--stamp-soft)}
+.stamp.now{color:var(--ink);background:#fff3cf;border-color:var(--brass)}
+.stamp.soon{color:var(--text-2);border-color:var(--line-2)}
+.dc-body[hidden]{display:none}
+.letter{margin:0 14px 12px;border-radius:12px;background:#fffef9;box-shadow:inset 0 0 0 1px var(--line),inset 0 -40px 40px -40px rgba(184,138,46,.1)}
+.tabs{display:flex;gap:2px;padding:10px 12px 0;border-bottom:1px solid var(--line)}
+.tab{padding:8px 12px;font-weight:500;font-size:14px;color:var(--text-3);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;gap:6px;align-items:center}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--stamp)}
+.tabs .when{margin-left:auto;align-self:center;font-size:12px;color:var(--text-3);padding-right:6px}
+.subject{padding:16px 20px 0;font-size:12px;color:var(--text-3);letter-spacing:.04em;text-transform:uppercase}
+.subject b{display:block;font:500 19px/1.3 var(--serif);color:var(--ink);text-transform:none;letter-spacing:-.01em;margin-top:3px}
+.body{padding:12px 20px 18px;font:400 16px/1.7 var(--serif);color:#2b3348;max-width:60ch}
+.body p+p{margin-top:.8em}
+mark.fill{background:linear-gradient(transparent 55%,rgba(184,138,46,.38) 55%);color:inherit;padding:0 2px}
+.why{margin:0 14px 12px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.why summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:11px 16px;font-weight:600;font-size:14px;color:var(--ink);border-radius:12px}
+.why summary::-webkit-details-marker{display:none}
+.why summary:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.why summary .ti-chevron-down{margin-left:auto;transition:transform .2s var(--ease);color:var(--text-3)}
+.why[open] summary .ti-chevron-down{transform:rotate(180deg)}
+.why ol{list-style:none;padding:2px 16px 14px;margin:0;display:grid;gap:12px;counter-reset:w}
+.why li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;counter-increment:w}
+.why li::before{content:counter(w);width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:500 12px var(--serif)}
+.why li b{display:block;font-size:13.5px;color:var(--ink);font-weight:600}
+.why li span{font-size:13px;color:var(--text-2);line-height:1.5}
+.why code{font:500 12px ui-monospace,Menlo,monospace;background:rgba(20,33,58,.07);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.ctas{display:flex;gap:8px;padding:0 14px 16px;flex-wrap:wrap;align-items:center}
+.ctas .grow{margin-left:auto;font-size:12px;color:var(--text-3)}
+.dc.done{box-shadow:0 0 0 1px rgba(47,122,91,.28),0 8px 24px -12px rgba(47,122,91,.25);background:#fbfdf9}
+.dc.done .dc-body{display:none}
+.okline{display:none;align-items:center;gap:10px;padding:0 18px 14px 76px;font-size:13px;color:#1f5c43;font-weight:500}
+.dc.done .okline{display:flex}
+.dc.done .stamp{display:none}
+.okline button{margin-left:auto;font-size:12.5px;color:var(--text-2);text-decoration:underline}
+.okline i{font-size:17px}
+.dc.skipped{opacity:.55}
+.dc.skipped .dc-body{display:none}
+.empty{display:none;text-align:center;background:var(--card);border-radius:var(--r-lg);box-shadow:var(--lift);padding:42px 24px}
+.empty h4{font:500 28px var(--serif);color:var(--ink);letter-spacing:-.02em}
+.empty p{color:var(--text-2);margin-top:6px}
+
+.side{display:flex;flex-direction:column;gap:22px}
+.panel{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--lift);padding:22px 22px 18px}
+.panel h4{font:500 20px var(--serif);letter-spacing:-.01em;color:var(--ink);margin-bottom:2px}
+.panel>p{font-size:13px;color:var(--text-2);margin-bottom:16px}
+.runlog{list-style:none;padding:0;margin:0;position:relative}
+.runlog::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line-2)}
+.runlog li{display:grid;grid-template-columns:11px minmax(0,1fr);gap:14px;padding:8px 0}
+.runlog li::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--card);box-shadow:0 0 0 2px var(--line-2);margin-top:5px;z-index:1}
+.runlog li.d::before{background:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.runlog li.n::before{background:var(--stamp);box-shadow:0 0 0 2px var(--stamp)}
+.runlog b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.runlog span{font-size:12.5px;color:var(--text-2)}
+.guard{display:flex;gap:10px;align-items:flex-start;margin-top:12px;background:var(--ok-soft);color:#1f5c43;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.4}
+.guard i{font-size:18px;margin-top:1px}
+.ladder{list-style:none;padding:0;margin:0;position:relative}
+.ladder::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line-2)}
+.ladder li{display:grid;grid-template-columns:11px minmax(0,1fr) auto;gap:14px;padding:9px 0;align-items:start}
+.ladder li::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--card);box-shadow:0 0 0 2px var(--ink);margin-top:5px;z-index:1}
+.ladder li.soon::before{background:var(--stamp);box-shadow:0 0 0 2px var(--stamp)}
+.ladder b{font-weight:600;color:var(--ink);display:block;font-size:14px}
+.ladder span{font-size:12.5px;color:var(--text-2)}
+.ladder em{font:italic 500 15px var(--serif);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pipe{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:3px;margin-bottom:16px}
+.pipe i{display:block;border-radius:3px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.legend div{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
+.legend i{width:9px;height:9px;border-radius:3px;flex:none}
+.legend b{margin-left:auto;font:500 15px var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.book{display:flex;gap:26px;margin-top:4px}
+.book div{font-size:12.5px;color:var(--text-2)}
+.book b{display:block;font:500 28px/1.1 var(--serif);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.foot{text-align:center;color:var(--text-3);font-size:12.5px;padding:0 0 40px}
+
+.seg{display:inline-flex;background:rgba(20,33,58,.06);padding:3px;border-radius:999px;margin-bottom:14px}
+.seg button{padding:5px 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--text-2);transition:background .16s var(--ease)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(20,33,58,.14)}
+.car{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.car:first-of-type{border-top:0}
+.car b{font-weight:600;color:var(--ink);font-size:14px}
+.car .tot{font:500 20px/1 var(--serif);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.cells{grid-column:1/-1;display:grid;gap:4px}
+.cells.m{grid-template-columns:repeat(6,1fr)}
+.cells.y{grid-template-columns:repeat(3,1fr)}
+.cell{border-radius:6px;padding:5px 0 4px;text-align:center;font:500 14px/1.1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums;background:rgba(20,33,58,calc(var(--a,0)*.2 + .04))}
+.cell.now{background:var(--ink);color:var(--paper)}
+.cell small{display:block;font:500 10px var(--sans);letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-top:2px}
+.ctotal{display:flex;justify-content:space-between;border-top:1px solid var(--line-2);margin-top:6px;padding-top:10px;font-size:13px;color:var(--text-2)}
+.ctotal b{font:500 17px var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+
+.vh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:8px 0 22px}
+.vh h2{font:500 40px/1.05 var(--serif);letter-spacing:-.03em;color:var(--ink)}
+.vh p{color:var(--text-2);margin-top:6px}
+.kpis{display:flex;gap:28px}
+.kpis div{font-size:12.5px;color:var(--text-2)}
+.kpis b{display:block;font:500 30px/1.1 var(--serif);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cust{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;margin-bottom:60px;align-items:start}
+.tbl{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--lift);overflow:hidden}
+.tr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) minmax(0,1fr) 64px;gap:14px;align-items:center;padding:12px 18px;border-top:1px solid var(--line);width:100%;text-align:left;transition:background .15s}
+.tr:first-child{border-top:0}
+button.tr:hover{background:rgba(20,33,58,.03)}
+button.tr[aria-pressed=true]{background:#fff6dd;box-shadow:inset 3px 0 0 var(--stamp)}
+button.tr:focus-visible{outline:2px solid var(--stamp);outline-offset:-2px}
+.th{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);background:var(--paper);padding-top:10px;padding-bottom:10px}
+.nm{display:flex;align-items:center;gap:11px;min-width:0}
+.nm .av{width:34px;height:34px;border-radius:10px;font-size:14px;flex:none}
+.nm b{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:13px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo{font:500 16px var(--serif);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.tr .pill{max-width:100%;white-space:normal;line-height:1.25;letter-spacing:.04em;vertical-align:top}
+.pill{display:inline-block;font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:6px;white-space:nowrap}
+.p-q{background:#e6ecf7;color:#1d3d7a}.p-c{background:var(--ok-soft);color:#1f5c43}.p-l{background:#f3e8cf;color:#7a5a12}.p-w{background:var(--stamp-soft);color:#a23319}
+.det{position:sticky;top:16px}
+.det .top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.det .av{width:56px;height:56px;border-radius:16px;font-size:22px}
+.det h4{font:500 24px var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.det dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13.5px;margin:14px 0 18px}
+.det dt{color:var(--text-3)}.det dd{margin:0;color:var(--text);text-align:right;overflow-wrap:anywhere}
+.det .note{background:var(--paper);border-radius:10px;padding:12px 14px;font:400 15px/1.55 var(--serif);color:#2b3348;margin-bottom:18px}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;font-size:13px;padding:6px 0;color:var(--text-2)}
+.tl li b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.mini{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:6px}
+.upd{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.upd form{display:grid;gap:10px;margin-top:12px}
+.upd label{display:grid;gap:4px;font-size:12.5px;color:var(--text-2);font-weight:500}
+.upd select,.upd input,.upd textarea{font:inherit;font-size:14px;color:var(--text);background:var(--paper);border:0;border-radius:9px;padding:9px 11px;box-shadow:inset 0 0 0 1px var(--line-2);width:100%}
+.upd textarea{min-height:68px;resize:vertical}
+.upd select:focus-visible,.upd input:focus-visible,.upd textarea:focus-visible{outline:2px solid var(--stamp);outline-offset:1px}
+.upd .hint{font-size:12.5px;color:var(--text-3);margin-top:10px;line-height:1.45}
+.upd .okmsg{font-size:13px;color:var(--ok);font-weight:600;margin-top:10px}
+.yr{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;background:var(--ink);border-radius:var(--r-lg);padding:26px 24px 18px;margin-bottom:26px;position:relative;box-shadow:0 24px 48px -28px rgba(20,33,58,.55)}
+.mcol{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:96px;justify-content:flex-end;color:rgba(244,239,228,.5);font-size:11px}
+.mcol .dot{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.mcol .dot.hot{background:var(--stamp);box-shadow:0 0 0 5px rgba(216,69,42,.28)}
+.mcol .gh{width:6px;height:6px;border-radius:50%;background:rgba(244,239,228,.22)}
+.mcol.now{color:#ffb4a3;font-weight:600}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:60px}
+.rc{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--lift);padding:20px 22px}
+.rc .when{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+.rc .when em{font:italic 500 28px var(--serif);color:var(--ink);letter-spacing:-.02em}
+.rc h5{font:600 16px var(--sans);color:var(--ink)}
+.rc .sub{margin-bottom:14px}
+.steps{display:grid;gap:8px;font-size:13px;color:var(--text-2);border-top:1px solid var(--line);padding-top:12px}
+.steps div{display:flex;gap:8px;align-items:center}
+.steps i{color:var(--text-3)}
+.steps .done i{color:var(--ok)}
+.steps .nxt{color:var(--ink);font-weight:600}.steps .nxt i{color:var(--stamp)}
+.kan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:60px;align-items:start}
+.col{background:rgba(20,33,58,.045);border-radius:var(--r-lg);padding:14px 12px 12px}
+.col header{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 12px}
+.col header h5{font:500 18px var(--serif);color:var(--ink);display:flex;align-items:center;gap:8px}
+.col header h5 i{width:9px;height:9px;border-radius:3px;display:block}
+.col header span{font:500 13px var(--sans);color:var(--text-2);font-variant-numeric:tabular-nums}
+.kc{background:var(--card);border-radius:12px;box-shadow:var(--lift);padding:13px 14px;margin-bottom:10px;transition:transform .2s var(--ease)}
+.kc:hover{transform:translateY(-2px)}
+.kc b{display:block;font-weight:600;color:var(--ink)}
+.kc .sub{margin:2px 0 10px;white-space:normal}
+.kc .row2{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-2)}
+.kc .row2 strong{font:500 15px var(--serif);color:var(--ink)}
+.why2{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:5px;margin-bottom:8px;background:rgba(20,33,58,.07);color:var(--ink-2)}
+.why2.r{background:var(--stamp-soft);color:#a23319}
+
+.vrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vbtn{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;font-weight:600;font-size:13.5px;background:var(--stamp-soft);color:#a23319;transition:transform .12s var(--ease)}
+.vbtn:active{transform:scale(.97)}
+.vbtn:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.vbtn.rec{background:var(--stamp);color:#fff}
+.vbtn.rec i{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.wave{display:flex;gap:3px;align-items:center;height:22px}
+.wave i{width:3px;border-radius:2px;background:var(--stamp);animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(2n){animation-delay:.2s}.wave i:nth-child(3n){animation-delay:.4s}
+@keyframes wv{0%,100%{height:5px}50%{height:20px}}
+.heard{background:var(--paper);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--text-2);line-height:1.5}
+.heard b{color:var(--ink)}
+.callgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px;margin-bottom:60px;align-items:start}
+.drop{width:100%;display:grid;gap:4px;justify-items:center;text-align:center;border-radius:14px;padding:26px 16px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line-2);transition:background .16s,box-shadow .16s}
+.drop:hover{background:#fff6dd;box-shadow:inset 0 0 0 1.5px var(--brass)}
+.drop:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.drop i{font-size:28px;color:var(--ink)}.drop b{color:var(--ink)}.drop span{font-size:12.5px;color:var(--text-3)}
+.steps2{display:grid;gap:8px;margin-top:14px;font-size:13.5px}
+.steps2 div{display:flex;gap:8px;align-items:center;color:var(--text-3)}
+.steps2 .on{color:var(--ink);font-weight:600}.steps2 .ok{color:var(--ok)}
+.int{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.int:first-child{border-top:0}
+.int b{font-weight:600;color:var(--ink);font-size:14px}
+.int span{font-size:12.5px;color:var(--text-2);display:block}
+.int .btn{margin-left:auto;padding:6px 12px;font-size:13px}
+.cl{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 8px;margin:0 -8px;border-radius:10px;transition:background .15s}
+.cl:hover{background:rgba(20,33,58,.04)}
+.cl[aria-pressed=true]{background:#fff6dd}
+.cl:focus-visible{outline:2px solid var(--stamp);outline-offset:1px}
+.cl .av{width:34px;height:34px;border-radius:10px;font-size:14px}
+.cl b{display:block;font-weight:600;color:var(--ink);font-size:14px}
+.cl span.s{font-size:12.5px;color:var(--text-2)}
+.cres{min-height:420px}
+.cempty{display:grid;gap:6px;justify-items:center;text-align:center;padding:90px 20px;color:var(--text-2)}
+.cempty i{font-size:34px;color:var(--text-3)}.cempty b{color:var(--ink);font:500 22px var(--serif)}
+.rh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.rh h4{font:500 28px var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.blk{margin-top:20px}
+.blk ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14px;color:var(--text)}
+.tx{background:var(--paper);border-radius:12px;padding:12px 14px;display:grid;gap:8px;max-height:230px;overflow:auto}
+.tx p{font-size:13.5px;line-height:1.5;display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;color:#2b3348}
+.tx p b{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);padding-top:3px}
+.tx mark{background:linear-gradient(transparent 55%,rgba(184,138,46,.38) 55%);color:inherit}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fld{background:var(--paper);border-radius:10px;padding:9px 12px}
+.fld span{display:block;font:600 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.fld b{font-weight:600;color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+.fld.n b::after{content:"new";margin-left:8px;font:600 10px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#1f5c43;background:var(--ok-soft);padding:2px 6px;border-radius:4px}
+.plan{list-style:none;padding:0;margin:0;position:relative}
+.plan::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line-2)}
+.plan li{display:grid;grid-template-columns:11px 104px minmax(0,1fr);gap:12px;padding:7px 0;font-size:14px;align-items:start}
+.plan li::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--card);box-shadow:0 0 0 2px var(--ink);margin-top:4px;z-index:1}
+.plan li b{font:italic 500 15px var(--serif);color:var(--ink)}
+.rbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.rbar .okmsg{font-weight:600;color:var(--ok);font-size:14px}
+.back{display:inline-flex;gap:6px;align-items:center;font-weight:600;color:var(--text-2);padding:6px 4px;margin:4px 0 12px;border-radius:6px}
+.back:hover{color:var(--ink)}.back:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.phead{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.phead .av{width:64px;height:64px;border-radius:18px;font-size:26px}
+.phead h2{font:500 38px/1.05 var(--serif);letter-spacing:-.03em;color:var(--ink)}
+.meta2{display:flex;gap:6px 16px;flex-wrap:wrap;color:var(--text-2);font-size:13.5px;margin-top:6px;align-items:center}
+.pact{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.ptabs{display:flex;gap:2px;border-bottom:1px solid var(--line-2);margin-bottom:22px;overflow-x:auto}
+.ptab{padding:10px 14px;font-weight:500;font-size:14px;color:var(--text-3);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;display:flex;gap:8px;align-items:center;transition:color .16s}
+.ptab[aria-selected=true]{color:var(--ink);border-color:var(--stamp)}
+.ptab:hover{color:var(--ink)}
+.ptab:focus-visible{outline:2px solid var(--stamp);outline-offset:-2px;border-radius:6px}
+.ptab .d{width:8px;height:8px;border-radius:50%;background:var(--brass)}.ptab .d.s{background:var(--ok)}.ptab .d.l{background:var(--text-3)}
+.ptab.add{color:#a23319}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-bottom:60px;align-items:start}
+.stack{display:grid;gap:20px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:60px;align-items:start}
+.big2{font:500 40px/1 var(--serif);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.big2 small{font:400 14px var(--sans);color:var(--text-2);letter-spacing:0}
+.veh{display:grid;gap:8px}
+.vr{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border-radius:10px;padding:10px 12px}
+.vr i{font-size:19px;color:var(--ink)}.vr b{display:block;font-size:14px;color:var(--ink)}.vr span{font-size:12.5px;color:var(--text-2)}
+.vr code{font:500 12px ui-monospace,Menlo,monospace;color:var(--ink);background:rgba(20,33,58,.07);padding:3px 7px;border-radius:5px;overflow-wrap:anywhere;text-align:right}
+.row-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.src{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text-2);margin-top:4px}
+.parts{display:grid;gap:6px}.parts div{display:flex;justify-content:space-between;font-size:14px;border-bottom:1px dashed var(--line-2);padding-bottom:6px}
+.parts b{font:500 16px var(--serif);color:var(--ink)}
+.cform{display:grid;gap:10px}
+.cform label{display:grid;gap:4px;font-size:12.5px;color:var(--text-2);font-weight:500}
+.cform select,.cform input{font:inherit;font-size:14px;color:var(--text);background:var(--paper);border:0;border-radius:9px;padding:9px 11px;box-shadow:inset 0 0 0 1px var(--line-2);width:100%}
+.cform select:focus-visible,.cform input:focus-visible{outline:2px solid var(--stamp);outline-offset:1px}
+.pempty{text-align:center;padding:34px 16px;color:var(--text-2)}.pempty b{display:block;font:500 20px var(--serif);color:var(--ink);margin-bottom:4px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:rise .5s var(--ease) both}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}*{transition:none!important}}
+@media (max-width:1020px){
+  .hero{grid-template-columns:1fr;padding:30px 28px}
+  .grid,.cust,.callgrid,.pgrid,.pair{grid-template-columns:1fr}
+  .det{position:static}
+  .kan{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .search{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .rail{gap:12px;flex-wrap:wrap;padding:14px 0}
+  nav{order:3;width:100%;overflow-x:auto}
+  nav button{padding:7px 13px;white-space:nowrap}
+  .hero{padding:24px 20px;gap:28px;border-radius:18px}
+  .big b{font-size:104px}
+  .big span{font-size:20px}
+  .strip{height:150px;gap:3px}
+  .lab{font-size:10px}.lab b{font-size:11px}
+  .lab .dn{display:none}
+  .dc-top{grid-template-columns:40px minmax(0,1fr)}
+  .dc-top .meta{grid-column:1/-1;justify-content:space-between;padding-left:54px;margin-top:-4px}
+  .okline{padding-left:18px}
+  .letter,.why{margin-left:10px;margin-right:10px}
+  .body{font-size:15px}
+  h3.sec{font-size:23px}
+  .ctas .grow{display:none}
+  .vh h2{font-size:32px}.kpis{gap:18px}
+  .tr{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
+  .tr>:nth-child(2),.tr>:nth-child(3){display:none}
+  .tr.th>:nth-child(4),.tr.th>:nth-child(5){display:none}
+  .yr{padding:18px 8px 12px;gap:2px}.mcol{font-size:9.5px}
+  .kan{grid-template-columns:1fr}
+  .fields{grid-template-columns:1fr}
+  .phead h2{font-size:30px}.pact{margin-left:0}
+  .vr{grid-template-columns:22px minmax(0,1fr)}.vr code{grid-column:2;text-align:left;justify-self:start}
+  .plan li{grid-template-columns:11px 76px minmax(0,1fr)}
+  .cempty{padding:50px 16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="rail">
+    <div class="brand"><span class="seal">C</span>Cadence<span class="suffix">CRM</span></div>
+    <nav aria-label="Primary">
+      <button data-view="today" aria-current="page">Today</button><button data-view="customers">Customers</button><button data-view="calls">Calls</button><button data-view="renewals">Renewals</button><button data-view="pipeline">Pipeline</button>
+    </nav>
+    <div class="rail-r">
+      <label class="search"><i class="ti ti-search" aria-hidden="true"></i><input placeholder="Search customers" aria-label="Search customers"></label>
+      <span class="tag">Demo</span>
+      <span class="avatar" aria-label="Alex, agent">AX</span>
+    </div>
+  </header>
+
+  <div id="v-today" data-view="today">
+    <section class="hero rise" aria-label="Today's approvals">
+      <div>
+        <p class="eyebrow"><span>Friday, December 18</span><span aria-hidden="true">·</span><span><i class="ti ti-sparkles" aria-hidden="true"></i> Drafted for you at 7:00 AM</span></p>
+        <div class="big"><b id="left">4</b><span id="leftlab">drafts ready for your approval</span></div>
+        <div class="break num">
+          <div class="hot"><b>3</b>carried over</div>
+          <div><b>1</b>new today</div>
+          <div><b>3</b>next 7 days</div>
+        </div>
+        <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+        <p class="proglab" id="proglab">0 of 4 approved</p>
+        <button class="btn btn-stamp" id="approveAll"><i class="ti ti-checks" aria-hidden="true"></i>Approve all 4</button>
+        <button class="btn btn-ghost-l" id="reviewOne">Review one by one</button>
+      </div>
+      <div>
+        <div class="strip-h"><h2>Drafts due, next 14 days</h2><span>The engine prepares each one the morning it's due</span></div>
+        <div class="strip num" id="strip" role="img" aria-label="Bar chart of drafts due over the next 14 days. Overdue and today are highlighted."></div>
+      </div>
+    </section>
+
+    <main class="grid">
+      <section aria-label="Messages to approve">
+        <div class="sec-h">
+          <div><h3 class="sec">Approve today's messages</h3><p class="sec-sub">Written from each customer's last interaction. Nothing sends until you approve it.</p></div>
+        </div>
+        <div class="queue" id="queue"></div>
+        <div class="empty" id="empty"><h4>All caught up</h4><p>Four messages are approved and scheduled. Tomorrow's drafts will be ready at 7:00 AM.</p></div>
+      </section>
+
+      <aside class="side" aria-label="Engine and book overview">
+        <section class="panel rise" style="animation-delay:.1s">
+          <h4>Today's run</h4>
+          <p>What the engine did without you.</p>
+          <ol class="runlog">
+            <li class="d"><div><b>7:00 AM · Checked 9 customers</b><span>Compared each last interaction to its cadence</span></div></li>
+            <li class="d"><div><b>7:01 AM · Wrote 4 drafts</b><span>An email and a text each, with GPT-4.1 mini</span></div></li>
+            <li class="n"><div><b>Waiting on you</b><span id="runwait">4 drafts to approve</span></div></li>
+            <li><div><b>10:00 AM · Emails go out</b><span>Only the ones you approved</span></div></li>
+            <li><div><b>2:00 PM · Texts go out</b><span>Same rule</span></div></li>
+          </ol>
+          <div class="guard"><i class="ti ti-shield-check" aria-hidden="true"></i><span>Do-not-contact and on-hold customers never get a draft. Replies pause that customer's cadence.</span></div>
+        </section>
+        <section class="panel rise" style="animation-delay:.14s">
+          <h4>Renewal ladder</h4>
+          <p>Policies coming up in the next 60 days.</p>
+          <ol class="ladder">
+            <li class="soon"><div><b>Carlos Mendes</b><span>Auto · Nationwide · reshop</span></div><em>Jan 20</em></li>
+            <li><div><b>Tom Whitfield</b><span>Home · Travelers</span></div><em>Feb 6</em></li>
+            <li><div><b>Sofia Delgado</b><span>Auto · Progressive</span></div><em>Jun 4</em></li>
+          </ol>
+        </section>
+        <section class="panel rise" style="animation-delay:.18s">
+          <h4>Where the book stands</h4>
+          <p>Nine customers by stage.</p>
+          <div class="pipe" role="img" aria-label="Pipeline: 4 quoting, 2 customers, 2 win back, 1 waiting"><i style="flex:4;background:var(--ink)"></i><i style="flex:2;background:var(--ok)"></i><i style="flex:2;background:var(--brass)"></i><i style="flex:1;background:var(--stamp)"></i></div>
+          <div class="legend num"><div><i style="background:var(--ink)"></i>Quoting<b>4</b></div><div><i style="background:var(--ok)"></i>Customers<b>2</b></div><div><i style="background:var(--brass)"></i>Win back<b>2</b></div><div><i style="background:var(--stamp)"></i>Waiting<b>1</b></div></div>
+        </section>
+        <section class="panel rise" style="animation-delay:.22s">
+          <h4>Bound this month</h4>
+          <p>Monthly premium on bound policies.</p>
+          <div class="book num"><div><b>$322</b>per month</div><div><b>2</b>policies</div><div><b>$3,870</b>annualized</div></div>
+        </section>
+        <section class="panel rise" style="animation-delay:.26s" aria-label="Carriers">
+          <h4>Carriers</h4>
+          <p>Bound policies per carrier.</p>
+          <div class="seg" role="group" aria-label="Period"><button aria-pressed="true" data-v="m">By month</button><button aria-pressed="false" data-v="y">By year</button></div>
+          <div id="carriers"></div>
+          <div class="ctotal num" id="ctotal"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="v-customers" data-view="customers" hidden>
+    <div class="vh"><div><h2>Customers</h2><p>Nine people in the book. Pick one to see their story.</p></div>
+      <div class="kpis num"><div><b>9</b>customers and quotes</div><div><b>$322</b>bound per month</div><div><b>2</b>bound policies</div></div></div>
+    <div class="sec-h"><div class="chips" role="group" aria-label="Filter customers" id="cfilters"></div></div>
+    <div class="cust"><div class="tbl" id="ctable"></div><aside class="panel det" id="cdet" aria-live="polite"></aside></div>
+  </div>
+
+  <div id="v-renewals" data-view="renewals" hidden>
+    <div class="vh"><div><h2>Renewals</h2><p>Every bound policy renews on its own clock. The reshop draft is prepared 30 days ahead.</p></div>
+      <div class="kpis num"><div><b>3</b>in the next 6 months</div><div><b>$6,870</b>annual premium up for renewal</div><div><b>Jan 20</b>next one</div></div></div>
+    <div class="mini" style="margin-bottom:8px">Next 12 months · a red dot is a policy renewing that month</div>
+    <div class="yr num" id="yr" role="img" aria-label="Twelve month renewal timeline. Renewals fall in January, February and June."></div>
+    <div class="rgrid" id="rgrid"></div>
+  </div>
+
+  <div id="v-pipeline" data-view="pipeline" hidden>
+    <div class="vh"><div><h2>Pipeline</h2><p>Where every conversation stands, and what's holding it up.</p></div>
+      <div class="kpis num"><div><b>5</b>open quotes</div><div><b>$798</b>quoted per month</div><div><b>2</b>to win back</div></div></div>
+    <div class="kan" id="kan"></div>
+  </div>
+  <div id="v-profile" data-view="profile" hidden>
+    <button class="back" id="pback"><i class="ti ti-arrow-left" aria-hidden="true"></i>All customers</button>
+    <div id="pbody"></div>
+  </div>
+
+  <div id="v-calls" data-view="calls" hidden>
+    <div class="vh"><div><h2>Calls</h2><p>Upload a recording or connect your phone system. The engine listens, fills in the customer, and starts the follow-up.</p></div>
+      <div class="kpis num"><div><b>3</b>calls this week</div><div><b>1</b>new customer found</div><div><b>0</b>notes typed</div></div></div>
+    <div class="callgrid">
+      <div class="side">
+        <section class="panel"><h4>Add a call</h4><p>MP3, M4A, WAV or MP4, up to 2 hours.</p>
+          <button class="drop" id="upBtn"><i class="ti ti-cloud-upload" aria-hidden="true"></i><b>Upload a recording</b><span>Sample: a 6 minute call with a new caller</span></button>
+          <div class="steps2" id="proc" hidden></div>
+        </section>
+        <section class="panel"><h4>Phone systems</h4><p>Connect one and new calls arrive on their own.</p>
+          <div id="integ"></div>
+          <div class="guard"><i class="ti ti-scale" aria-hidden="true"></i><span>Recording laws differ by state. The engine can add a consent line to your voicemail and greeting.</span></div>
+        </section>
+        <section class="panel"><h4>Recent calls</h4><p>Pick one to see what the engine heard.</p><div id="clist"></div></section>
+      </div>
+      <section class="panel cres" id="cres" aria-live="polite"><div class="cempty"><i class="ti ti-headphones" aria-hidden="true"></i><b>Nothing selected</b><span>Upload the sample call, or open a recent one.</span></div></section>
+    </div>
+  </div>
+  <p class="foot">Sample data only. Nothing here is real and nothing is sent.</p>
+</div>
+
+<script>
+(function(){
+  /* ---------- today: approval queue ---------- */
+  var D=[
+   {id:'tw',i:'TW',bg:'#f3e4d8',n:'Tom Whitfield',line:'Welcome after policy bound · Home, Travelers',late:'40d overdue',cls:'late',step:1,of:3,email:'10:00 AM',text:'2:00 PM',
+    subj:'Welcome — your new insurance policy',
+    em:['Hi Tom,','Thank you for trusting me with your insurance. I wanted to welcome you and make sure you know you can reach out with questions about <mark class="fill">your Travelers policy</mark> or the next steps.',"I'll check back in once you've had a little time to get settled.",'Thanks,<br>Alex · Demo Insurance Agency'],
+    tx:'Hi Tom, this is Alex. Thank you for trusting me with your home insurance. Let me know if you have questions about your new policy or need help finding your documents.',ph:'(555) 010-1006',
+    why:[['Last interaction','Policy bound Nov 8. No message has gone out since.'],['Cadence rule','<code>CUSTOMER - Active</code> sends a welcome on the policy start date, then a check-in at +10 days and a referral ask at +30.'],['What the AI read','His record: first name, policy type, carrier, English. Saved welcome template as the base.'],['Why both channels','Contact preference is Email + Text and both contact details are valid.']]},
+   {id:'db',i:'DB',bg:'#e6ecf7',n:'Daniel Brooks',line:'Price concern follow-up · Auto, Safeco',late:'5d overdue',cls:'late',step:1,of:2,email:'10:00 AM',text:'2:00 PM',
+    subj:'Want me to take another look at the quote?',
+    em:['Hi Daniel,','I wanted to circle back on the auto quote we discussed. If price was the main concern, I can <mark class="fill">adjust the coverage and deductibles</mark> to see if there is a better fit.','No promises on savings, but I can rerun it quickly if you would like.','Thanks,<br>Alex · Demo Insurance Agency'],
+    tx:"Hi Daniel, it's Alex. Want me to take another look at your auto quote with different deductibles? Happy to rerun it.",ph:'(555) 010-1004',
+    why:[['Last interaction','Dec 9: he said the premium was higher than expected.'],['Cadence rule','<code>QUOTE - Price Objection</code>: first touch 4 days after the status began, last touch at 11 days.'],['What the AI read','Your note about the price concern. It was told not to promise savings.'],['Why both channels','Email + Text preference, both valid.']]},
+   {id:'jo',i:'JO',bg:'#f3e4d8',n:'James Okafor',line:'Shopping follow-up · Home, Travelers',late:'2d overdue',cls:'late',step:1,of:2,email:'10:00 AM',text:'2:00 PM',
+    subj:'Quick follow-up on your home insurance quote',
+    em:['Hi James,','I know you were comparing a few options. If you send me the other quote, I can <mark class="fill">line the coverage up side by side</mark> so you are comparing like for like.','Let me know where things stand.','Thanks,<br>Alex · Demo Insurance Agency'],
+    tx:"Hi James, it's Alex. Still comparing home quotes? Send me the other one and I'll line them up for you.",ph:'(555) 010-1002',
+    why:[['Last interaction','Dec 12: quote sent, and he said he was shopping around.'],['Cadence rule','<code>QUOTE - Shopping</code>: first touch at +2 days, second at +7.'],['What the AI read','Notes about the competing quote. Offers a comparison, no pressure.'],['Why both channels','Email + Text preference, both valid.']]},
+   {id:'sd',i:'SD',bg:'#e1f0e8',n:'Sofia Delgado',line:'Renters idea · Interested · writes in Spanish',late:'Due today',cls:'now',step:1,of:2,email:'10:00 AM',text:'2:00 PM',
+    subj:'¿Quiere que revise su seguro de inquilino?',
+    em:['Hola Sofia,','Me comentó que le interesaba un <mark class="fill">seguro de inquilino</mark>. ¿Le gustaría que le prepare algunas opciones?','Si ahora no es buen momento, no hay problema.','Gracias,<br>Alex · Demo Insurance Agency'],
+    tx:'Hola Sofia, soy Alex. ¿Quiere que le prepare opciones de seguro de inquilino? Con gusto le ayudo.',ph:'(555) 010-1005',
+    why:[['Last interaction','Dec 6: bound her auto policy and she asked about renters.'],['Cadence rule','<code>OPPORTUNITY - Interested</code>: first follow-up 2 days after the target date, one more 5 days later.'],['What the AI read','Her language preference, so both messages are in Spanish.'],['Why both channels','Email + Text preference, both valid.']]}];
+  var ap={},QU=document.getElementById('queue');
+  function dcHTML(d,k){
+    return '<article class="dc rise" id="dc-'+d.id+'" style="animation-delay:'+(k*.05)+'s">'+
+    '<button class="dc-top" aria-expanded="'+(k===0)+'" data-t="'+d.id+'"><span class="av" style="background:'+d.bg+'">'+d.i+'</span><span class="who"><b>'+d.n+'</b><span>'+d.line+'</span></span>'+
+    '<span class="meta"><span class="ch" aria-label="Email and text"><i class="ti ti-mail" aria-hidden="true"></i><i class="ti ti-message" aria-hidden="true"></i></span><span class="dots" aria-label="Touch '+d.step+' of '+d.of+'">'+Array.from({length:d.of},function(_,j){return '<i'+(j<d.step?' class="on"':'')+'></i>'}).join('')+'</span><span class="stamp '+d.cls+'">'+d.late+'</span></span></button>'+
+    '<div class="okline"><i class="ti ti-circle-check" aria-hidden="true"></i><span>Approved. Email goes at '+d.email+', text at '+d.text+'.</span><button data-u="'+d.id+'">Undo</button></div>'+
+    '<div class="dc-body"'+(k===0?'':' hidden')+'>'+
+      '<div class="letter"><div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-tab="e" data-for="'+d.id+'"><i class="ti ti-mail" aria-hidden="true"></i>Email</button><button class="tab" role="tab" aria-selected="false" data-tab="t" data-for="'+d.id+'"><i class="ti ti-message" aria-hidden="true"></i>Text</button><span class="when" data-w="'+d.id+'">Sends '+d.email+'</span></div>'+
+      '<div data-e="'+d.id+'"><div class="subject">Subject<b>'+d.subj+'</b></div><div class="body">'+d.em.map(function(p){return '<p>'+p+'</p>'}).join('')+'</div></div>'+
+      '<div data-x="'+d.id+'" hidden><div class="subject">To<b>'+d.ph+'</b></div><div class="body"><p>'+d.tx+'</p></div></div></div>'+
+      '<details class="why"'+(k===0?' open':'')+'><summary><i class="ti ti-bulb" aria-hidden="true"></i>How this was written<i class="ti ti-chevron-down" aria-hidden="true"></i></summary><ol>'+d.why.map(function(w){return '<li><div><b>'+w[0]+'</b><span>'+w[1]+'</span></div></li>'}).join('')+'</ol></details>'+
+      '<div class="ctas"><button class="btn btn-ink" data-a="'+d.id+'"><i class="ti ti-check" aria-hidden="true"></i>Approve and send</button><button class="btn btn-quiet"><i class="ti ti-pencil" aria-hidden="true"></i>Edit</button><button class="btn btn-quiet" data-s="'+d.id+'"><i class="ti ti-player-skip-forward" aria-hidden="true"></i>Skip today</button><span class="grow">Email '+d.email+' · Text '+d.text+'</span></div>'+
+    '</div></article>';}
+  QU.innerHTML=D.map(dcHTML).join('');
+  function sync(){
+    var n=Object.keys(ap).filter(function(k){return ap[k]==='a'}).length,left=D.length-Object.keys(ap).length;
+    document.getElementById('left').textContent=left;
+    document.getElementById('leftlab').textContent=left?'drafts ready for your approval':'all caught up';
+    document.getElementById('progbar').style.width=(n/D.length*100)+'%';
+    document.getElementById('proglab').textContent=n+' of '+D.length+' approved'+(Object.keys(ap).length-n?' · '+(Object.keys(ap).length-n)+' skipped':'');
+    document.getElementById('runwait').textContent=left?left+' draft'+(left>1?'s':'')+' to approve':'Nothing left to approve';
+    var b=document.getElementById('approveAll');b.innerHTML='<i class="ti ti-checks" aria-hidden="true"></i>'+(left?'Approve all '+left:'Everything approved');b.style.opacity=left?1:.55;
+    document.getElementById('empty').style.display=left===0?'block':'none';
+    D.forEach(function(d){var el=document.getElementById('dc-'+d.id);el.classList.toggle('done',ap[d.id]==='a');el.classList.toggle('skipped',ap[d.id]==='s');});
+  }
+  function approve(id){ap[id]='a';sync();}
+  QU.addEventListener('click',function(e){
+    var t=e.target.closest('[data-t]'),a=e.target.closest('[data-a]'),u=e.target.closest('[data-u]'),s=e.target.closest('[data-s]'),tab=e.target.closest('[data-tab]');
+    if(t){var el=document.getElementById('dc-'+t.dataset.t),body=el.querySelector('.dc-body'),open=body.hidden;body.hidden=!open;t.setAttribute('aria-expanded',open);return;}
+    if(a){approve(a.dataset.a);return;}
+    if(u){delete ap[u.dataset.u];sync();return;}
+    if(s){ap[s.dataset.s]='s';sync();return;}
+    if(tab){var id=tab.dataset.for,isE=tab.dataset.tab==='e',root=document.getElementById('dc-'+id);
+      root.querySelectorAll('.tab').forEach(function(o){o.setAttribute('aria-selected',o===tab)});
+      root.querySelector('[data-e]').hidden=!isE;root.querySelector('[data-x]').hidden=isE;
+      var d=D.filter(function(x){return x.id===id})[0];root.querySelector('[data-w]').textContent='Sends '+(isE?d.email:d.text);}
+  });
+  document.getElementById('approveAll').addEventListener('click',function(){D.forEach(function(d){if(!ap[d.id])ap[d.id]='a'});sync();});
+  document.getElementById('reviewOne').addEventListener('click',function(){var first=D.filter(function(d){return !ap[d.id]})[0];if(!first)return;var el=document.getElementById('dc-'+first.id);el.querySelector('.dc-body').hidden=false;el.scrollIntoView({behavior:'smooth',block:'center'});});
+  sync();
+
+  var days=[{n:'Late',d:'',v:3,c:'late'},{n:'Fri',d:'18',v:1,c:'today'},{n:'Sat',d:'19',v:0},{n:'Sun',d:'20',v:0},{n:'Mon',d:'21',v:2},{n:'Tue',d:'22',v:3},{n:'Wed',d:'23',v:1},{n:'Thu',d:'24',v:0},{n:'Fri',d:'25',v:0},{n:'Sat',d:'26',v:1},{n:'Sun',d:'27',v:0},{n:'Mon',d:'28',v:2},{n:'Tue',d:'29',v:1},{n:'Wed',d:'30',v:1}];
+  var s=document.getElementById('strip'),max=3,h='';
+  days.forEach(function(x){
+    var px=x.v?Math.round(24+x.v/max*86):6;
+    h+='<div class="day '+(x.c||'')+'" style="position:relative">'+(x.c==='today'?'<span class="today-flag">Today</span>':'')+'<span class="val">'+(x.v||'')+'</span><div class="bar" style="height:'+px+'px"></div><div class="lab">'+(x.d?'<b>'+x.d+'</b><span class="dn">'+x.n+'</span>':'<b>—</b><span class="dn">'+x.n+'</span>')+'</div></div>';
+  });
+  s.innerHTML=h;
+
+  /* ---------- carriers ---------- */
+  var M=['Jul','Aug','Sep','Oct','Nov','Dec'],Y=['2024','2025','2026'];
+  var CAR=[{n:'Progressive',m:[1,2,1,3,2,1],y:[9,18,24]},{n:'Travelers',m:[0,1,1,0,2,1],y:[6,11,14]},{n:'Safeco',m:[1,0,1,1,0,0],y:[4,7,9]},{n:'Nationwide',m:[0,1,0,1,1,0],y:[5,8,7]}];
+  function drawCarriers(v){
+    var labels=v==='m'?M:Y,out='',grand=0;
+    var mx=Math.max.apply(null,CAR.map(function(c){return Math.max.apply(null,c[v])}))||1;
+    CAR.forEach(function(c){
+      var cells='',t=0;
+      c[v].forEach(function(n,i){t+=n;cells+='<div class="cell'+(i===labels.length-1?' now':'')+'" style="--a:'+(n/mx).toFixed(2)+'">'+n+'<small>'+labels[i]+'</small></div>';});
+      grand+=t;
+      out+='<div class="car"><b>'+c.n+'</b><span class="tot">'+t+'</span><div class="cells '+v+'">'+cells+'</div></div>';
+    });
+    document.getElementById('carriers').innerHTML=out;
+    document.getElementById('ctotal').innerHTML='<span>'+(v==='m'?'Last 6 months':'All years shown')+'</span><b>'+grand+' policies</b>';
+  }
+  drawCarriers('m');
+  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.seg button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+    drawCarriers(b.dataset.v);
+  });});
+
+  /* ---------- customers ---------- */
+  var C=[
+   {n:'Maria Alvarez',i:'MA',bg:'#e6ecf7',g:'q',st:'Quote · active',lines:'Auto + Renters',car:'Progressive',mo:205,nx:'Check-in in 2 days',em:'maria.alvarez@example.com',ph:'(555) 010-1001',note:'Bundle quote, wants it under $200 a month. Switching from Nationwide',ev:[['Dec 16','Quote sent'],['Dec 16','Auto + renters bundled'],['Dec 12','First call']]},
+   {n:'James Okafor',i:'JO',bg:'#f3e4d8',g:'q',st:'Quote · shopping',lines:'Home',car:'Travelers',mo:175,nx:'Draft ready, 2d overdue',em:'james.okafor@example.com',ph:'(555) 010-1002',note:'Comparing with a competitor. Offered to line the two quotes up side by side.',ev:[['Dec 12','Quote sent'],['Dec 12','Said he is shopping around'],['Dec 9','Intro call']]},
+   {n:'Priya Raman',i:'PR',bg:'#e1f0e8',g:'w',st:'Quote · needs info',lines:'Auto',car:'Progressive',mo:163,nx:'Ask for declarations page',em:'priya.raman@example.com',ph:'(555) 010-1003',note:'Missing: prior policy declarations page.',ev:[['Dec 14','Info reminder prepared'],['Dec 14','Quote on hold for documents'],['Dec 13','Quoted']]},
+   {n:'Daniel Brooks',i:'DB',bg:'#e6ecf7',g:'w',st:'Quote · price concern',lines:'Auto',car:'Safeco',mo:237,nx:'Draft ready, 5d overdue',em:'daniel.brooks@example.com',ph:'(555) 010-1004',note:'Said the premium was higher than expected. Try higher deductibles, no promised savings.',ev:[['Dec 9','Said price was too high'],['Dec 9','Quote sent'],['Dec 6','Intro call']]},
+   {n:'Aisha Khan',i:'AK',bg:'#fbe6df',g:'w',st:'Quote · waiting on money',lines:'Renters',car:'Progressive',mo:18,nx:'Follow-up chosen for Dec 21',em:'aisha.khan@example.com',ph:'(555) 010-1009',note:'Waiting on payday. Customer picked the follow-up date.',ev:[['Dec 13','Quote sent'],['Dec 13','Set follow-up for Dec 21'],['Dec 11','Intro call']]},
+   {n:'Sofia Delgado',i:'SD',bg:'#e1f0e8',g:'c',st:'Customer',lines:'Auto',car:'Progressive',mo:168,nx:'Renters idea, draft ready today',em:'sofia.delgado@example.com',ph:'(555) 010-1005',note:'Prefers Spanish. Asked about renters after binding auto. Still owes proof of prior insurance.',ev:[['Dec 6','Policy bound'],['Dec 6','Welcome sent'],['Dec 5','Documents requested']]},
+   {n:'Tom Whitfield',i:'TW',bg:'#f3e4d8',g:'c',st:'Customer',lines:'Home',car:'Travelers',mo:154,nx:'Welcome draft ready, 40d overdue',em:'tom.whitfield@example.com',ph:'(555) 010-1006',note:'Home policy renews Feb 6. Welcome message never went out.',ev:[['Nov 8','Policy bound'],['Nov 7','Quote accepted'],['Oct 30','Quote sent']]},
+   {n:'Lena Hoffman',i:'LH',bg:'#e6ecf7',g:'l',st:'Lost · requote later',lines:'Auto',car:'Safeco',mo:217,nx:'Reactivation in 2 days',em:'lena.hoffman@example.com',ph:'(555) 010-1007',note:'Timing was wrong. Re-quote about 90 days after the first quote.',ev:[['Sep 21','Marked lost, timing'],['Sep 20','Quote sent'],['Sep 15','Intro call']]},
+   {n:'Carlos Mendes',i:'CM',bg:'#fbe6df',g:'l',st:'Lost · renewal known',lines:'Auto',car:'Nationwide',mo:250,nx:'Reshop draft Dec 21',em:'carlos.mendes@example.com',ph:'(555) 010-1008',note:'Stayed with his carrier. Renewal is Jan 20, so we reach back out 30 days ahead.',ev:[['Jun 2','Marked lost, stayed put'],['Jun 1','Quote sent'],['May 28','Intro call']]}];
+  var GL={q:'p-q',w:'p-w',c:'p-c',l:'p-l'},sel=0,cf='all',flash='';
+  var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function stamp(){var d=new Date(),h=d.getHours()%12||12,m=('0'+d.getMinutes()).slice(-2);return MN[d.getMonth()]+' '+d.getDate()+', '+h+':'+m+(d.getHours()<12?' AM':' PM');}
+  var CAD={'Quote · active':[4,'second touch, 4 days into the quote'],'Quote · shopping':[7,'second shopping touch, 7 days in'],'Quote · needs info':[5,'second missing-info reminder, 5 days in'],'Quote · price concern':[11,'final price touch, 11 days in'],'Quote · waiting on money':[7,'follow-up 7 days in, or the date the customer picks'],'Customer':[30,'referral ask, 30 days after the policy starts'],'Lost · requote later':[90,'first reactivation touch, 90 days after the quote'],'Lost · renewal known':[3,'reshop draft, 30 days before the renewal']};
+  function sug(st){var c=CAD[st]||[7,'default'],d=new Date();d.setDate(d.getDate()+c[0]);var v=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);return {v:v,t:'Suggested from the cadence: '+c[1]+'. Change it if this customer asked for a different day.'};}
+  var ST=[['Quote · active','q'],['Quote · shopping','q'],['Quote · needs info','w'],['Quote · price concern','w'],['Quote · waiting on money','w'],['Customer','c'],['Lost · requote later','l'],['Lost · renewal known','l']];
+  function upd(c){return '<div class="upd"><div class="mini">Update this customer</div><button class="btn btn-ink" id="qu" aria-expanded="false" aria-controls="qf"><i class="ti ti-pencil" aria-hidden="true"></i>Quick update</button><form id="qf" hidden><label>Status<select id="qs">'+ST.map(function(s){return '<option'+(s[0]===c.st?' selected':'')+'>'+s[0]+'</option>'}).join('')+'</select></label><label>Next follow-up<input type="date" id="qd" value="'+sug(c.st).v+'"><span id="qh" style="font-weight:400;color:var(--text-3);font-size:12px;line-height:1.4">'+sug(c.st).t+'</span></label><div class="vrow"><button type="button" class="vbtn" id="vr" aria-pressed="false"><i class="ti ti-microphone" aria-hidden="true"></i><span>Record a voice note</span></button><span class="wave" id="vw" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><label>What happened<textarea id="qn" placeholder="Type it, or tap Record and just talk. Example: Called, left a voicemail. Wants to compare after the holidays."></textarea></label><div class="heard" id="vh" hidden></div><button class="btn btn-stamp" type="submit"><i class="ti ti-check" aria-hidden="true"></i>Save update</button></form><p class="okmsg" id="cmsg" role="status"></p><p class="hint">After a quote or a sale, the engine drafts the next touch from your update and the cadence. Have a policy PDF instead? Upload it and approve what it would change.</p></div>';}
+  function drawCust(){
+    var h='<div class="tr th"><span>Customer</span><span>Status</span><span>Carrier</span><span style="text-align:right">Per month</span></div>';
+    C.forEach(function(c,k){if(cf!=='all'&&c.g!==cf)return;
+      h+='<button class="tr" aria-pressed="'+(k===sel)+'" data-k="'+k+'"><span class="nm"><span class="av" style="background:'+c.bg+'">'+c.i+'</span><span style="min-width:0"><b>'+c.n+'</b><span class="sub" style="display:block">'+c.lines+'</span></span></span><span><span class="pill '+GL[c.g]+'">'+c.st+'</span></span><span class="sub">'+c.car+'</span><span class="mo">$'+c.mo+'</span></button>';});
+    document.getElementById('ctable').innerHTML=h;
+    var c=C[sel],d='<div class="top"><span class="av" style="background:'+c.bg+'">'+c.i+'</span><div><h4>'+c.n+'</h4><span class="pill '+GL[c.g]+'">'+c.st+'</span></div></div>'+
+      '<button class="btn btn-stamp" data-open style="margin-bottom:16px"><i class="ti ti-id" aria-hidden="true"></i>Open full profile</button><div class="mini">Next step</div><p style="font-weight:600;color:var(--ink)">'+c.nx+'</p>'+
+      '<dl><dt>Lines</dt><dd>'+c.lines+'</dd><dt>Carrier</dt><dd>'+c.car+'</dd><dt>Per month</dt><dd>$'+c.mo+'</dd><dt>Email</dt><dd>'+c.em+'</dd><dt>Phone</dt><dd>'+c.ph+'</dd></dl>'+
+      '<div class="mini">Notes</div><div class="note">'+c.note+'</div><div class="mini">Recent activity</div><ul class="tl">'+c.ev.map(function(e){return '<li><b>'+e[0]+'</b><span>'+e[1]+'</span></li>'}).join('')+'</ul>';
+    document.getElementById('cdet').innerHTML=d+upd(c);
+    if(flash){var m=document.getElementById('cmsg');if(m)m.textContent=flash;flash='';}
+  }
+  var F=[['all','Everyone',9],['q','Quoting',2],['w','Stalled',3],['c','Customers',2],['l','Win back',2]];
+  document.getElementById('cfilters').innerHTML=F.map(function(f){return '<button class="chip" data-f="'+f[0]+'" aria-pressed="'+(f[0]===cf)+'">'+f[1]+'<i>'+f[2]+'</i></button>'}).join('');
+  document.getElementById('cfilters').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;cf=b.dataset.f;document.querySelectorAll('#cfilters .chip').forEach(function(o){o.setAttribute('aria-pressed',o===b)});if(cf!=='all'&&C[sel].g!==cf)sel=C.findIndex(function(x){return x.g===cf});drawCust();});
+  document.getElementById('ctable').addEventListener('click',function(e){var b=e.target.closest('.tr[data-k]');if(!b)return;sel=+b.dataset.k;drawCust();});
+  var det=document.getElementById('cdet');
+  det.addEventListener('change',function(e){if(e.target.id!=='qs')return;var d=document.getElementById('qd');if(d.dataset.touched)return;var s=sug(e.target.value);d.value=s.v;document.getElementById('qh').textContent=s.t;});
+  det.addEventListener('input',function(e){if(e.target.id==='qd'){e.target.dataset.touched='1';document.getElementById('qh').textContent='Date set by you.';}});
+  var vt=null,vs=0;
+  det.addEventListener('click',function(e){var v=e.target.closest('#vr');if(!v)return;
+    var lab=v.querySelector('span'),w=document.getElementById('vw'),h=document.getElementById('vh'),c=C[sel],fn=c.n.split(' ')[0];
+    if(!vt){vs=0;v.classList.add('rec');v.setAttribute('aria-pressed','true');w.hidden=false;h.hidden=true;lab.textContent='Stop · 0:00';
+      vt=setInterval(function(){vs++;lab.textContent='Stop · 0:'+('0'+vs).slice(-2)},1000);return;}
+    clearInterval(vt);vt=null;v.classList.remove('rec');v.setAttribute('aria-pressed','false');w.hidden=true;lab.textContent='Transcribing…';
+    setTimeout(function(){lab.textContent='Record again';
+      document.getElementById('qn').value='Spoke with '+fn+' this morning. Likes the numbers but wants to wait until after the holidays to decide, and asked whether a lower deductible would drop the price.';
+      var d=document.getElementById('qd');d.value='2027-01-05';d.dataset.touched='1';document.getElementById('qh').textContent='Set from your voice note: after the holidays.';
+      h.hidden=false;h.innerHTML='<b>What the engine heard</b><br>Wants to wait until after the holidays, so the next follow-up moves to Jan 5. Asked about a lower deductible, so the draft will lead with deductible options and keep the tone relaxed. Review the transcript above before saving.';},1100);
+  });
+  det.addEventListener('click',function(e){var b=e.target.closest('#qu');if(!b)return;var f=document.getElementById('qf');f.hidden=!f.hidden;b.setAttribute('aria-expanded',!f.hidden);});
+  det.addEventListener('submit',function(e){e.preventDefault();var c=C[sel],st=document.getElementById('qs').value,note=document.getElementById('qn').value.trim(),dt=document.getElementById('qd').value;
+    var g=ST.filter(function(s){return s[0]===st})[0][1],ev=[],ts=stamp();
+    if(st===c.st&&!note){document.getElementById('cmsg').textContent='Nothing to save yet. Change the status or add a note.';return;}
+    if(st!==c.st)ev.push([ts,'Status changed to '+st]);
+    if(note)ev.push([ts,note]);
+    if(dt)ev.push([ts,'Next follow-up set for '+dt]);
+    c.st=st;c.g=g;if(dt)c.nx='Draft due '+dt;c.ev=ev.reverse().concat(c.ev).slice(0,5);if(note)c.note=note;
+    flash='Saved. The engine will draft the next touch for '+(dt||'its next cadence date')+'.';drawCust();});
+  drawCust();
+
+  /* ---------- renewals ---------- */
+  var MO=['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'],RM={1:'Carlos Mendes',2:'Tom Whitfield',6:'Sofia Delgado'},y='';
+  MO.forEach(function(m,i){y+='<div class="mcol'+(i===0?' now':'')+'"><span class="'+(RM[i]?'dot hot':'gh')+'"></span><span>'+(i===0?'Now':m)+'</span>'+(RM[i]?'<span style="color:var(--paper);font-weight:600;text-align:center;line-height:1.2">'+RM[i].split(' ')[0]+'</span>':'')+'</div>'});
+  document.getElementById('yr').innerHTML=y;
+  var R=[{d:'Jan 20',t:'Auto',n:'Carlos Mendes',car:'Nationwide',p:'$1,500 / 6 months',s:[['done','Dec 21','Reshop draft prepared'],['nxt','Dec 21','You approve and send'],['','Jan 20','Policy renews']],tag:'In 33 days'},
+   {d:'Feb 6',t:'Home',n:'Tom Whitfield',car:'Travelers',p:'$1,850 / year',s:[['','Jan 7','Reshop draft prepared'],['','Feb 6','Policy renews']],tag:'In 50 days'},
+   {d:'Jun 4',t:'Auto',n:'Sofia Delgado',car:'Progressive',p:'$1,010 / 6 months',s:[['','May 5','Reshop draft prepared'],['','Jun 4','Policy renews']],tag:'In 168 days'}];
+  document.getElementById('rgrid').innerHTML=R.map(function(r){return '<article class="rc"><div class="when"><div><span class="mini" style="display:block;margin:0 0 2px">Policy renews</span><em>'+r.d+'</em></div><span class="pill '+(r.s[0][0]?'p-w':'p-q')+'">'+r.tag+'</span></div><h5>'+r.n+'</h5><div class="sub">'+r.t+' · '+r.car+' · '+r.p+'</div><div class="steps">'+r.s.map(function(x){return '<div class="'+x[0]+'"><i class="ti '+(x[0]==='done'?'ti-circle-check':x[0]==='nxt'?'ti-arrow-right':'ti-circle-dashed')+'" aria-hidden="true"></i><span class="num"><b style="font-weight:600">'+x[1]+'</b> · '+x[2]+'</span></div>'}).join('')+'</div></article>'}).join('');
+
+  /* ---------- pipeline ---------- */
+  var K=[{h:'New quotes',c:'var(--ink)',cards:[['Maria Alvarez','Auto + Renters · Progressive','$205','Day 2'],['James Okafor','Home · Travelers','$175','Day 6']]},
+   {h:'Stalled',c:'var(--stamp)',cards:[['Priya Raman','Auto · Progressive','$163','Day 4','Needs documents'],['Daniel Brooks','Auto · Safeco','$237','Day 9','Price concern'],['Aisha Khan','Renters · Progressive','$18','Day 5','Waiting on money']]},
+   {h:'Customers',c:'var(--ok)',cards:[['Sofia Delgado','Auto · Progressive','$168','12 days in'],['Tom Whitfield','Home · Travelers','$154','40 days in']]},
+   {h:'Win back',c:'var(--brass)',cards:[['Lena Hoffman','Auto · Safeco','$217','Re-quote in 2d'],['Carlos Mendes','Auto · Nationwide','$250','Renewal Jan 20']]}];
+  document.getElementById('kan').innerHTML=K.map(function(c){return '<section class="col" aria-label="'+c.h+'"><header><h5><i style="background:'+c.c+'"></i>'+c.h+'</h5><span>'+c.cards.length+'</span></header>'+c.cards.map(function(k){return '<article class="kc">'+(k[4]?'<span class="why2'+(/price|money/i.test(k[4])?' r':'')+'">'+k[4]+'</span>':'')+'<b>'+k[0]+'</b><div class="sub">'+k[1]+'</div><div class="row2"><strong>'+k[2]+'<small style="font:400 11px var(--sans);color:var(--text-3)"> /mo</small></strong><span>'+k[3]+'</span></div></article>'}).join('')+'</section>'}).join('');
+
+  /* ---------- calls ---------- */
+  var CALLS=[
+   {n:'Rachel Kim',i:'RK',bg:'#e1f0e8',when:'Today, 2:32 PM',dur:'6 min',isNew:true,
+    tx:[['Alex','Thanks for calling Demo Insurance, this is Alex.'],['Rachel','Hi Alex, I am <mark>Rachel Kim</mark>. I pay about <mark>$240 a month for auto with Nationwide</mark> and my <mark>renewal is March 3rd</mark>. Two cars, a 2021 Civic and a 2019 CR-V.'],['Alex','I can run a quote today. Any tickets or accidents?'],['Rachel','<mark>One speeding ticket last year.</mark> Can you email me options? <mark>rachel.kim@example.com</mark>, and text is fine too.'],['Alex','Will do. Options by tomorrow.']],
+    sum:['New caller shopping for auto insurance on two vehicles.','Pays about $240 a month with Nationwide; renews March 3.','One speeding ticket last year, which may affect price.','Wants options by email and is fine with texts. Alex promised them by tomorrow.'],
+    info:[['Name','Rachel Kim',1],['Phone','(555) 010-1010',1],['Email','rachel.kim@example.com',1],['Lines','Auto, 2 vehicles',1],['Current carrier','Nationwide · about $240/mo',1],['Renewal','Mar 3',1],['Driving record','1 speeding ticket',1],['Contact preference','Email + Text',1]],
+    status:'Quote · active',plan:[['Tomorrow','Email and text with your quote options, as promised on the call'],['Dec 23','Second touch asking if she has questions on the options'],['Feb 1','Reshop reminder, 30 days before her March 3 renewal']],btn:'Create customer and queue drafts',done:'Rachel Kim added. Her first email and text will be in tomorrow’s approval queue.'},
+   {n:'Daniel Brooks',i:'DB',bg:'#e6ecf7',when:'Dec 17, 11:05 AM',dur:'6 min',isNew:false,target:true,
+    tx:[['Daniel','I looked at the auto quote again. <mark>If you can get the premium under $200 I would move forward.</mark>'],['Alex','Raising the deductible to $1,000 might get close.'],['Daniel','<mark>Try that and send it Monday.</mark> Text is easiest for me.']],
+    sum:['Still interested, but only if the premium drops below $200 a month.','Open to a $1,000 deductible.','Wants the new numbers Monday, by text.'],
+    info:[['Price target','Under $200/mo',1],['Deductible','Open to $1,000',1],['Best channel','Text',1],['Status','Quote · price concern',0]],
+    status:'Quote · price concern',plan:[['Mon, Dec 21','Text with the $1,000 deductible quote, price first'],['Dec 24','Email follow-up if he has not replied']],btn:'Apply these changes',done:'Daniel’s record is updated and Monday’s text is queued for approval.'},
+   {n:'Priya Raman',i:'PR',bg:'#e1f0e8',when:'Dec 15, 4:20 PM',dur:'4 min',isNew:false,
+    tx:[['Priya','I found my old declarations page. <mark>I will send it Friday.</mark>'],['Alex','Great, I will hold the quote until then.']],
+    sum:['She has the declarations page and will send it Friday.','No need to chase her before then.'],
+    info:[['Waiting on','Declarations page',0],['Expected','Fri, Dec 19',1]],
+    status:'Quote · needs info',plan:[['Dec 19','Pause the missing-info reminders until she has had a chance to send it'],['Dec 22','Gentle nudge if nothing arrived']],btn:'Apply these changes',done:'Priya’s info reminders are paused until Friday.'}];
+  var shown=[1,2],csel=-1,applied={},qr={};
+  var QP=[{k:'Under target',p:196,g:'$4 under',pl:'Text with the $196 number, asking if he wants to move forward',d:'Hi Daniel, it’s Alex. Good news: with a $1,000 deductible I got your auto premium down to $196 a month. Want me to get it started?'},
+   {k:'Within reach',p:214,g:'$14 over (7%)',pl:'Text with the $214 number and options to close the gap: bundle or adjust coverage',d:'Hi Daniel, it’s Alex. With a $1,000 deductible I got your auto premium to $214 a month, about $14 over your target. I can also look at bundling or adjusting coverage to close the gap. Want to see those?'},
+   {k:'Over target',p:236,g:'$36 over (18%)',pl:'Honest text that the price is still above target, offering to look again near his renewal',d:'Hi Daniel, it’s Alex. Even with a $1,000 deductible the best I could do was $236 a month, which is above your target. I don’t want to push. Want me to look again closer to your renewal?'}];
+  function qblock(k,c){if(!c.target)return '';var q=qr[k],chips='<div class="chips" role="group" aria-label="Sample quote results">'+QP.map(function(x,j){return '<button class="chip" data-q="'+j+'" aria-pressed="'+(q===j)+'">'+(q==null?'Try a $'+x.p+' quote':x.k+' · $'+x.p)+'</button>'}).join('')+'</div>';
+    if(q==null)return '<div class="blk"><div class="mini">Quote result · decides what gets written</div><div class="heard">Price target from the call: <b>under $200/mo</b>. The follow-up waits for the revised quote, so it never guesses a price.</div><div class="vrow" style="margin:10px 0 8px"><button class="btn btn-ink" data-q="0"><i class="ti ti-file-upload" aria-hidden="true"></i>Upload the revised quote</button></div><p class="sub" style="white-space:normal;margin-bottom:8px">Or try a sample result:</p>'+chips+'</div>';
+    var x=QP[q];return '<div class="blk"><div class="mini">Quote result · read from the uploaded quote</div><div class="fields"><div class="fld n"><span>New premium</span><b>$'+x.p+'/mo</b></div><div class="fld n"><span>Deductible</span><b>$1,000</b></div><div class="fld"><span>Target</span><b>Under $200/mo</b></div><div class="fld n"><span>Gap to target</span><b>'+x.g+'</b></div></div><div style="margin:12px 0 10px">'+chips+'</div><div class="heard"><b>Path chosen: '+x.k+'</b><br>'+x.d+'</div></div>';}
+  function drawList(){document.getElementById('clist').innerHTML=shown.map(function(k){var c=CALLS[k];return '<button class="cl" data-c="'+k+'" aria-pressed="'+(k===csel)+'"><span class="av" style="background:'+c.bg+'">'+c.i+'</span><span><b>'+c.n+'</b><span class="s">'+c.when+' · '+c.dur+'</span></span>'+(c.isNew&&!applied[k]?'<span class="pill p-w">Review</span>':'<span class="pill p-c">Done</span>')+'</button>'}).join('');}
+  function drawRes(k){var c=CALLS[k];csel=k;drawList();
+    document.getElementById('cres').innerHTML='<div class="rh"><div><div class="mini">'+(c.isNew?'New customer found':'Existing customer')+'</div><h4>'+c.n+'</h4><p class="sub" style="white-space:normal">'+c.when+' · '+c.dur+'</p></div><span class="pill '+(c.isNew?'p-q':'p-l')+'">'+c.status+'</span></div>'+
+    '<div class="blk"><div class="mini">What happened</div><ul>'+c.sum.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul></div>'+
+    '<div class="blk"><div class="mini">'+(c.isNew?'Customer record the engine filled in':'What changed on the record')+'</div><div class="fields">'+c.info.map(function(f){return '<div class="fld'+(f[2]?' n':'')+'"><span>'+f[0]+'</span><b>'+f[1]+'</b></div>'}).join('')+'</div></div>'+
+    qblock(k,c)+'<div class="blk"><div class="mini">Follow-up it will start</div><ol class="plan">'+c.plan.map(function(p,pi){if(c.target&&pi===0)p=['Mon, Dec 21',qr[k]==null?'Held until the revised quote is uploaded':QP[qr[k]].pl];return '<li><b>'+p[0]+'</b><span>'+p[1]+'</span></li>'}).join('')+'</ol></div>'+
+    '<div class="blk"><div class="mini">Transcript · highlights are what it used</div><div class="tx">'+c.tx.map(function(t){return '<p><b>'+t[0]+'</b><span>'+t[1]+'</span></p>'}).join('')+'</div></div>'+
+    '<div class="rbar">'+(applied[k]?'<span class="okmsg"><i class="ti ti-circle-check" aria-hidden="true"></i> '+c.done+'</span>':'<button class="btn btn-stamp" data-ap="'+k+'"><i class="ti ti-check" aria-hidden="true"></i>'+c.btn+'</button><span class="sub" style="white-space:normal">Nothing is saved or sent until you approve.</span>')+'</div>';}
+  document.getElementById('clist').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b)drawRes(+b.dataset.c);});
+  document.getElementById('cres').addEventListener('click',function(e){var q=e.target.closest('[data-q]');if(q){qr[csel]=+q.dataset.q;drawRes(csel);return;}var b=e.target.closest('[data-ap]');if(!b)return;applied[+b.dataset.ap]=1;drawRes(+b.dataset.ap);});
+  var PS=['Transcribing the call','Working out who is calling','Pulling out names, numbers and dates','Writing the follow-up plan'],pt=null;
+  document.getElementById('upBtn').addEventListener('click',function(){
+    if(pt||shown.indexOf(0)>-1){drawRes(0);return;}
+    var p=document.getElementById('proc'),n=0;p.hidden=false;
+    function paint(){p.innerHTML=PS.map(function(s,j){return '<div class="'+(j<n?'ok':j===n?'on':'')+'"><i class="ti '+(j<n?'ti-circle-check':j===n?'ti-loader-2':'ti-circle-dashed')+'" aria-hidden="true"></i>'+s+'</div>'}).join('');}
+    paint();pt=setInterval(function(){n++;if(n>=PS.length){clearInterval(pt);pt=null;p.hidden=true;shown.unshift(0);drawRes(0);return;}paint();},800);});
+  var IG=[['Zoom Phone','Pulls each recorded call after it ends'],['RingCentral','Pulls each recorded call after it ends'],['Dialpad','Pulls each recorded call after it ends'],['Microsoft Teams','Pulls recorded meetings and calls']];
+  document.getElementById('integ').innerHTML=IG.map(function(g,j){return '<div class="int"><div><b>'+g[0]+'</b><span>'+g[1]+'</span></div><button class="btn btn-quiet" data-i="'+j+'">Connect</button></div>'}).join('');
+  document.getElementById('integ').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;var on=b.classList.toggle('btn-ok');b.classList.toggle('btn-quiet',!on);b.textContent=on?'Connected':'Connect';});
+  drawList();
+
+  /* ---------- customer profile ---------- */
+  var PROF={},pk=0,ptab='ov',pflash='',ptimer=null,QC=['Progressive','Travelers','Safeco','Nationwide'];
+  function vin(k,j){return ('3KPFL4A7'+k+'BC'+(100000+k*7919+j*104729)).slice(0,17);}
+  function covFor(L){var o=[];
+    if(L.indexOf('Auto')>-1)o=o.concat([['Bodily injury','$100k / $300k'],['Property damage','$100,000'],['Collision deductible','$500'],['Comprehensive deductible','$500'],['Uninsured motorist','$100k / $300k'],['Rental reimbursement','$40 / day']]);
+    if(L.indexOf('Home')>-1)o=o.concat([['Dwelling','$380,000'],['Personal property','$190,000'],['Liability','$300,000'],['Home deductible','$1,000']]);
+    if(L.indexOf('Renters')>-1)o=o.concat([['Renters property','$30,000'],['Renters liability','$100,000'],['Renters deductible','$500']]);return o;}
+  function itemsFor(k,L){return L.map(function(l,j){
+    if(l==='Auto')return {t:['2021 Toyota RAV4','2019 Honda Accord','2020 Subaru Forester','2018 Ford Escape'][k%4],id:vin(k,j),d:'Garaged at home · 12,000 mi / yr',car:1};
+    if(l==='Home')return {t:'Single-family home',id:(100+k*37)+' Maple Ct',d:'Built 1998 · 1,850 sq ft · composition roof'};
+    return {t:'Rented apartment',id:(200+k*29)+' Alder St, Apt '+(k+2),d:'2 bedroom · renters coverage'};});}
+  var REN={6:['Nov 8','Feb 6'],5:['Dec 6','Jun 4']};
+  function mk(k){if(PROF[k])return PROF[k];
+    var c=C[k],L=c.lines.split(' + '),it=itemsFor(k,L),st=c.g==='c'?'Sold':c.g==='l'?'Lost':'Quoted',term=L.indexOf('Home')>-1?'12 months':'6 months',idx=it.map(function(_,i){return i}),r=REN[k]||['Nov 8','May 8'];
+    var q={id:'Q-'+(2400+k*13),date:st==='Sold'?r[0]:'Dec '+(16-k%6),carrier:c.car,prem:c.mo,term:term,status:st,src:'Entered by agent',lines:L,items:idx};
+    var P={items:it,quotes:[q],policies:[]};
+    if(st==='Sold')P.policies.push({no:'POL-'+(48000+k*211),carrier:c.car,lines:L,prem:c.mo,term:term,eff:r[0],renew:r[1],items:idx,from:q.id});
+    if(c.st==='Lost · renewal known')P.policies.push({no:'NW-'+(61000+k),carrier:c.car,lines:L,prem:c.mo,term:term,eff:'Jul 20',renew:'Jan 20',items:idx,external:true});
+    PROF[k]=P;return P;}
+  PROF[0]={items:[{t:'2022 Subaru Outback',id:'4S4BTAPC1N3167742',d:'Garaged at home · 12,000 mi / yr',car:1},{t:'2018 Toyota Corolla',id:'2T1BURHE5JC048316',d:'Daily commute · 9,000 mi / yr',car:1},{t:'Rented apartment',id:'418 Alder St, Apt 3B',d:'2 bedroom · renters coverage'}],
+    quotes:[{id:'Q-2412',date:'Dec 16',carrier:'Progressive',prem:205,term:'6 months',status:'Quoted',src:'Uploaded PDF · Progressive_Quote_1216.pdf',lines:['Auto','Renters'],parts:[['Auto',187],['Renters',18]],items:[0,1,2]},
+            {id:'Q-2398',date:'Dec 12',carrier:'Progressive',prem:187,term:'6 months',status:'Replaced',src:'Entered by agent',lines:['Auto'],parts:[['Auto',187]],items:[0,1]}],
+    policies:[{no:'NW-77120',carrier:'Nationwide',lines:['Auto'],prem:231,term:'6 months',eff:'Sep 14',renew:'Mar 14',items:[0,1],external:true}]};
+  PROF[3]={items:[{t:'2020 Ford Escape',id:'1FMCU9GD7LUA31870',d:'Garaged at home · 11,000 mi / yr',car:1},{t:'2016 Chevrolet Malibu',id:'1G11C5SA9GU141592',d:'Second car · 6,000 mi / yr',car:1}],
+    quotes:[{id:'Q-2381',date:'Dec 9',carrier:'Safeco',prem:237,term:'6 months',status:'Quoted',src:'Uploaded PDF · Safeco_Quote_1209.pdf',lines:['Auto'],parts:[['Auto',237]],items:[0,1]},
+            {id:'Q-2377',date:'Dec 6',carrier:'Safeco',prem:251,term:'6 months',status:'Replaced',src:'Entered by agent',lines:['Auto'],parts:[['Auto',251]],items:[0,1]}],policies:[]};
+  PROF[5]={items:[{t:'2019 Mazda CX-5',id:'3MVDMBDL6KM602145',d:'Garaged at home · 11,000 mi / yr',car:1}],
+    quotes:[{id:'Q-2330',date:'Nov 28',carrier:'Progressive',prem:168,term:'6 months',status:'Sold',src:'Uploaded PDF · Progressive_Quote_1128.pdf',lines:['Auto'],parts:[['Auto',168]],items:[0]}],
+    policies:[{no:'PRG-48210',carrier:'Progressive',lines:['Auto'],prem:168,term:'6 months',eff:'Dec 6',renew:'Jun 4',items:[0],from:'Q-2330'}]};
+  function pill2(s){return '<span class="pill '+({Quoted:'p-q',Sold:'p-c',Lost:'p-l',Replaced:'p-l'}[s]||'p-q')+'">'+s+'</span>';}
+  function vehs(P,idx){return '<div class="veh">'+idx.map(function(i){var t=P.items[i];return '<div class="vr"><i class="ti '+(t.car?'ti-car':'ti-home-2')+'" aria-hidden="true"></i><div><b>'+t.t+'</b><span>'+t.d+'</span></div><code>'+(t.car?'VIN ':'')+t.id+'</code></div>'}).join('')+'</div>';}
+  function fld(a,b,n){return '<div class="fld'+(n?' n':'')+'"><span>'+a+'</span><b>'+b+'</b></div>';}
+  function polCard(P,o){return '<section class="panel"><div class="row-h"><div><h4>'+o.carrier+'</h4><p style="margin:0">'+o.lines.join(' + ')+' · '+o.no+'</p></div><div style="text-align:right">'+(o.external?'<span class="pill p-l">Other carrier</span>':'<span class="pill p-c">Active</span>')+'<div class="mo" style="margin-top:6px">$'+o.prem+'/mo</div></div></div><div class="fields" style="margin-bottom:14px">'+fld('Term',o.term)+fld('Effective',o.eff)+fld('Renews',o.renew)+fld(o.from?'Sold from':'Source',o.from||'Customer provided')+'</div>'+vehs(P,o.items)+'</section>';}
+  function qSum(P,q){return '<section class="panel"><div class="row-h"><div><div class="mini">Most recent quote</div><h4>'+q.id+' · '+q.carrier+'</h4><p style="margin:0">'+q.date+' · '+q.lines.join(' + ')+' · '+q.term+'</p></div>'+pill2(q.status)+'</div><div class="big2">$'+q.prem+'<small> / month</small></div><div style="margin:14px 0">'+vehs(P,q.items)+'</div><button class="btn btn-quiet" data-t="q'+q.id+'">Open quote tab</button></section>';}
+  function qTab(P,q){var up=q.src.indexOf('Uploaded')===0,n=q.term==='12 months'?12:6,h='<section class="panel"><div class="row-h"><div><div class="mini">Quote '+q.id+'</div><h4 style="font-size:26px">'+q.carrier+'</h4><div class="src"><i class="ti '+(up?'ti-file-text':'ti-pencil')+'" aria-hidden="true"></i>'+q.src+(up?' · fields read by the engine':'')+'</div></div><div style="text-align:right">'+pill2(q.status)+'<div class="big2" style="margin-top:8px">$'+q.prem+'<small> / mo</small></div></div></div>';
+    h+='<div class="fields">'+fld('Quote date',q.date)+fld('Term',q.term)+fld('Lines',q.lines.join(' + '))+fld('Term total','$'+(q.prem*n).toLocaleString())+'</div>';
+    if(q.parts)h+='<div class="blk"><div class="mini">Premium by line</div><div class="parts">'+q.parts.map(function(x){return '<div><span>'+x[0]+'</span><b>$'+x[1]+' / mo</b></div>'}).join('')+'</div></div>';
+    h+='<div class="blk"><div class="mini">What is covered</div>'+vehs(P,q.items)+'</div><div class="blk"><div class="mini">Coverages</div><div class="fields">'+covFor(q.lines).map(function(x){return fld(x[0],x[1])}).join('')+'</div></div>';
+    h+='<div class="rbar">'+(q.status==='Quoted'?'<button class="btn btn-stamp" data-sold="'+q.id+'"><i class="ti ti-circle-check" aria-hidden="true"></i>Mark as sold</button><button class="btn btn-quiet" data-lost="'+q.id+'">Mark lost</button><span class="sub" style="white-space:normal">Sold quotes move to Policies and start the welcome follow-up.</span>':q.status==='Sold'?'<span class="okmsg"><i class="ti ti-circle-check" aria-hidden="true"></i> Sold. This quote is now a policy.</span><button class="btn btn-quiet" data-t="po">See it under Policies</button>':q.status==='Lost'?'<button class="btn btn-quiet" data-reopen="'+q.id+'">Reopen quote</button><span class="sub">The win-back cadence runs on lost quotes.</span>':'<span class="sub" style="white-space:normal">A newer quote replaced this one. It is kept for the record.</span>')+'</div></section>';return h;}
+  function addTab(c){return '<div class="pair"><section class="panel"><h4>Upload a quote or policy</h4><p>PDF or photo. The engine tells a quote from a sold policy on its own.</p><button class="drop" data-up="quote"><i class="ti ti-file-upload" aria-hidden="true"></i><b>Try a sample quote PDF</b><span>Not sold yet, so it becomes a new quote tab</span></button><button class="drop" data-up="sold" style="margin-top:10px"><i class="ti ti-file-check" aria-hidden="true"></i><b>Try a sample signed policy PDF</b><span>Has a policy number, so it is recognized as sold</span></button><div class="steps2" id="pproc" hidden></div></section>'+
+    '<section class="panel"><h4>Create a quote</h4><p>No document? Enter it here.</p><form class="cform" id="cq"><label>Carrier<select id="cqc">'+QC.map(function(x){return '<option'+(x===c.car?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label><label>Monthly premium<input type="number" id="cqp" min="1" value="'+c.mo+'" required></label><label>Term<select id="cqt"><option>6 months</option><option>12 months</option></select></label><button class="btn btn-ink" type="submit"><i class="ti ti-plus" aria-hidden="true"></i>Create quote tab</button></form></section></div>';}
+  function drawProf(){var c=C[pk],P=mk(pk),h='',tabs=[['ov','Overview',''],['po','Policies · '+P.policies.length,'']].concat(P.quotes.map(function(q){return ['q'+q.id,'Quote '+q.date+' · $'+q.prem,q.status==='Sold'?'s':q.status==='Quoted'?'':'l']})).concat([['add','+ Add quote','add']]);
+    if(!tabs.some(function(t){return t[0]===ptab}))ptab='ov';
+    var cur=P.quotes.filter(function(q){return q.status!=='Replaced'})[0]||P.quotes[0];
+    h+='<div class="phead"><span class="av" style="background:'+c.bg+'">'+c.i+'</span><div><h2>'+c.n+'</h2><div class="meta2"><span class="pill '+GL[c.g]+'">'+c.st+'</span><span><i class="ti ti-phone" aria-hidden="true"></i> '+c.ph+'</span><span><i class="ti ti-mail" aria-hidden="true"></i> '+c.em+'</span></div></div><div class="pact"><button class="btn btn-stamp" data-t="add"><i class="ti ti-plus" aria-hidden="true"></i>New quote</button><button class="btn btn-quiet" data-t="add"><i class="ti ti-file-upload" aria-hidden="true"></i>Upload a quote</button></div></div>';
+    h+='<div class="ptabs" role="tablist" aria-label="Customer sections">'+tabs.map(function(t){return '<button class="ptab'+(t[2]==='add'?' add':'')+'" role="tab" aria-selected="'+(t[0]===ptab)+'" data-t="'+t[0]+'">'+(t[2]==='s'||t[2]==='l'||(t[0].charAt(0)==='q'&&t[2]===''&&t[0]!=='ov')?'<i class="d '+t[2]+'"></i>':'')+t[1]+'</button>'}).join('')+'</div>';
+    if(pflash){h+='<div class="heard" style="margin-bottom:18px">'+pflash+'</div>';pflash='';}
+    h+='<div role="tabpanel">';
+    if(ptab==='ov'){h+='<div class="pgrid"><div class="stack">'+qSum(P,cur)+(P.policies.length?P.policies.map(function(o){return polCard(P,o)}).join(''):'<section class="panel pempty"><b>No policies yet</b>When a quote sells it shows up here with its vehicles and VINs.</section>')+'</div><div class="stack"><section class="panel"><h4>Next step</h4><p style="margin-bottom:6px">'+c.nx+'</p><div class="mini" style="margin-top:12px">Notes</div><div class="note" style="background:var(--paper);border-radius:10px;padding:12px 14px;font:400 15px/1.55 var(--serif);color:#2b3348">'+c.note+'</div></section><section class="panel"><h4>Recent activity</h4><ul class="tl" style="margin-top:10px">'+c.ev.map(function(e){return '<li><b>'+e[0]+'</b><span>'+e[1]+'</span></li>'}).join('')+'</ul></section></div></div>';}
+    else if(ptab==='po'){h+=P.policies.length?'<div class="stack" style="margin-bottom:60px">'+P.policies.map(function(o){return polCard(P,o)}).join('')+'</div>':'<section class="panel pempty" style="margin-bottom:60px"><b>No policies yet</b>When a quote sells it shows up here with its vehicles and VINs.</section>';}
+    else if(ptab==='add'){h+=addTab(c);}
+    else{var q=P.quotes.filter(function(x){return 'q'+x.id===ptab})[0];h+='<div style="margin-bottom:60px">'+qTab(P,q)+'</div>';}
+    document.getElementById('pbody').innerHTML=h+'</div>';}
+  function openProfile(k){pk=k;ptab='ov';pflash='';drawProf();try{history.replaceState(null,'','#profile')}catch(e){}show('profile');}
+  function fq(id){return mk(pk).quotes.filter(function(q){return q.id===id})[0];}
+  function sell(q,msg){var c=C[pk],P=mk(pk);q.status='Sold';
+    P.policies.unshift({no:'POL-'+(50000+pk*37+P.policies.length),carrier:q.carrier,lines:q.lines,prem:q.prem,term:q.term,eff:'Dec 18',renew:q.term==='12 months'?'Dec 18, 2027':'Jun 18',items:q.items,from:q.id});
+    c.st='Customer';c.g='c';c.nx='Welcome draft ready for tomorrow';c.ev=[['Dec 18','Quote '+q.id+' sold']].concat(c.ev).slice(0,5);
+    pflash=msg||'<b>Sold.</b> Quote '+q.id+' moved to Policies. The welcome email and text will be in tomorrow’s approval queue.';ptab='po';drawProf();drawCust();}
+  function newQuote(q,msg){var P=mk(pk);P.quotes.forEach(function(o){if(o.status==='Quoted')o.status='Replaced'});P.quotes.unshift(q);pflash=msg;ptab='q'+q.id;drawProf();}
+  document.getElementById('pbody').addEventListener('click',function(e){
+    var t=e.target.closest('[data-t]'),u=e.target.closest('[data-up]'),s=e.target.closest('[data-sold]'),l=e.target.closest('[data-lost]'),r=e.target.closest('[data-reopen]');
+    if(t){ptab=t.dataset.t;drawProf();return;}
+    if(s){sell(fq(s.dataset.sold));return;}
+    if(l){var q=fq(l.dataset.lost);q.status='Lost';pflash='<b>Marked lost.</b> The win-back cadence will pick this customer up later.';drawProf();return;}
+    if(r){fq(r.dataset.reopen).status='Quoted';drawProf();return;}
+    if(u&&!ptimer){var kind=u.dataset.up,c=C[pk],P=mk(pk),sold=kind==='sold',pr=document.getElementById('pproc'),n=0,ST2=['Reading the document','Telling a quote from a sold policy','Filling in the fields'];
+      pr.hidden=false;function paint(){pr.innerHTML=ST2.map(function(x,j){return '<div class="'+(j<n?'ok':j===n?'on':'')+'"><i class="ti '+(j<n?'ti-circle-check':j===n?'ti-loader-2':'ti-circle-dashed')+'" aria-hidden="true"></i>'+x+'</div>'}).join('');}
+      paint();ptimer=setInterval(function(){n++;if(n<ST2.length){paint();return;}clearInterval(ptimer);ptimer=null;
+        var L=c.lines.split(' + '),q={id:'Q-'+(2500+pk*13+P.quotes.length),date:'Dec 18',carrier:sold?c.car:QC[(QC.indexOf(c.car)+2)%4],prem:sold?c.mo:Math.max(12,Math.round(c.mo*0.93)),term:L.indexOf('Home')>-1?'12 months':'6 months',status:'Quoted',src:'Uploaded PDF · '+(sold?'Signed_Policy_1218.pdf':'Quote_1218.pdf'),lines:L,items:P.items.map(function(_,i){return i})};
+        if(sold){P.quotes.unshift(q);sell(q,'<b>Recognized as a sold policy.</b> It has a policy number and an effective date, so the engine added it to Policies, marked the quote sold, and queued the welcome follow-up. 14 fields read.');}
+        else newQuote(q,'<b>Recognized as a quote.</b> It has no policy number yet, so it became a new tab. 14 fields read. Check them against the document before you send anything.');drawCust();},750);}
+  });
+  document.getElementById('pbody').addEventListener('submit',function(e){e.preventDefault();var c=C[pk],P=mk(pk),L=c.lines.split(' + ');
+    newQuote({id:'Q-'+(2500+pk*13+P.quotes.length),date:'Dec 18',carrier:document.getElementById('cqc').value,prem:+document.getElementById('cqp').value,term:document.getElementById('cqt').value,status:'Quoted',src:'Created in Cadence',lines:L,items:P.items.map(function(_,i){return i})},'<b>Quote created.</b> It has its own tab. Mark it sold when the customer says yes.');});
+  document.getElementById('pback').addEventListener('click',function(){try{history.replaceState(null,'','#customers')}catch(e){}show('customers');});
+  det.addEventListener('click',function(e){if(e.target.closest('[data-open]'))openProfile(sel);});
+  drawProf();
+
+  /* ---------- nav ---------- */
+  var NV=document.querySelectorAll('nav button'),VS=['today','customers','profile','calls','renewals','pipeline'];
+  function show(v){if(VS.indexOf(v)<0)v='today';VS.forEach(function(n){document.getElementById('v-'+n).hidden=n!==v});NV.forEach(function(b){if(b.dataset.view===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(v==='profile')NV[1].setAttribute('aria-current','page');window.scrollTo(0,0);}
+  NV.forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.view;try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}show(v)})});
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+  show(location.hash.slice(1)||'today');
+})();
+</script>
+</body>
+</html>
